@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocks from '../../components/Blocks.astro';
+import Arrow from '../../components/Arrow.astro';
+import NavIcon from '../../components/NavIcon.astro';
+import { img } from '../../data/media';
+import { email, city } from '../../data/site';
+import type { Block } from '../../data/pages';
+const blocks: Block[] = [
+  { kind: 'split', eyebrow: 'Ubicación', title: 'Visítanos en', accent: 'Medellín, Colombia.', text: 'Dirección y horarios temporales de maquetación. Agenda tu visita con anticipación.', points: ['Lunes a viernes, 7:00 a. m. – 5:00 p. m.', 'Atención con cita previa'], image: img.medellin, alt: 'Vista de Medellín con las montañas al fondo', reverse: true },
+];
+---
+<Layout title="Contacto y Servicio" header="none" description="Hablemos de resultados reales.">
+  <PageHero eyebrow="Comunicación Directa" title="Hablemos de" accent="resultados reales" description="Cuéntanos qué necesitas. Te responderemos con la misma disciplina con la que ejecutamos." crumbs={[{ title: 'Contacto y Servicio' }]} image={img.businessmen} alt="Dos ejecutivos conversando en una oficina" />
+  <section class="container section">
+    <ul class="ways">
+      <li class="w main">
+        <span class="ico"><NavIcon name="hex" /></span>
+        <h3>Formulario de contacto</h3>
+        <p>Escríbenos y el equipo indicado te responderá.</p>
+        <a class="btn" href="/contacto/formulario-de-contacto/">Escríbenos <Arrow /></a>
+      </li>
+      <li class="w">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" /></svg></span>
+        <h3>Correo</h3>
+        <p><a href={`mailto:${email}`}>{email}</a></p>
+      </li>
+      <li class="w">
+        <span class="ico"><NavIcon name="map" /></span>
+        <h3>Sede</h3>
+        <p>{city}</p>
+      </li>
+      <li class="w">
+        <span class="ico"><NavIcon name="work" /></span>
+        <h3>Trabaja con nosotros</h3>
+        <p><a href="/talento-y-alianzas/trabaja-con-nosotros/">Ver vacantes</a></p>
+      </li>
+    </ul>
+  </section>
+  <Blocks blocks={blocks} />
+</Layout>
+<style>
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1rem; }
+  .w { display: flex; flex-direction: column; gap: .4rem; padding: 1.6rem; border-radius: var(--radius); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .w.main { background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(219,230,243,.55)); border-color: rgba(47,106,168,.25); }
+  .ico { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 1rem; color: var(--navy); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(219,230,243,.8)); }
+  .ico :global(svg) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  h3 { font-size: 1.05rem; }
+  p { font-size: .82rem; color: var(--muted); }
+  p a { color: var(--accent); font-weight: 600; }
+  p a:hover { text-decoration: underline; }
+  .w .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 1000px) { .ways { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ways { grid-template-columns: 1fr; } }
+</style>

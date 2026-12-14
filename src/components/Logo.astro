@@ -1,0 +1,12 @@
+---
+import Hex from './Hex.astro';
+const { light = false } = Astro.props;
+---
+<a href="/" class:list={['logo', { light }]} aria-label="Grupo Avento, inicio">
+  <Hex class="logo-hex" /><span>Grupo<br />Avento</span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; line-height: 1; font-size: 1.05rem; color: var(--navy); }
+  .logo.light { color: #fff; }
+  .logo :global(.logo-hex) { width: 36px; height: 36px; }
+</style>

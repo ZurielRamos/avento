@@ -1,0 +1,30 @@
+---
+import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
+import HexField from './HexField.astro';
+import { video } from '../data/media';
+---
+<section class="container bleed section" style="padding-bottom:0">
+  <div class="cta">
+    <div class="cta-media">
+      <Photo video={video.cta} shade={false} radius={false} />
+      <div class="veil"></div>
+      <HexField preset="cta" />
+    </div>
+    <div class="copy glass">
+      <h2>Hablemos de resultados reales</h2>
+      <a class="btn light" href="/contacto/formulario-de-contacto/">Contáctanos <Arrow /></a>
+    </div>
+  </div>
+</section>
+<style>
+  /* Mismo marco de vidrio que los heros: bisel translúcido alrededor del video y filo de luz interior. */
+  .cta { --bz: 7px; position: relative; min-height: 420px; border-radius: calc(var(--radius) + var(--bz)); display: grid; place-items: center; text-align: center; color: #fff; background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(31,51,73,.06), 0 30px 60px -30px rgba(31,51,73,.45); }
+  .cta-media { position: absolute; inset: var(--bz); border-radius: var(--radius); overflow: hidden; }
+  .cta-media > :global(.media) { position: absolute; inset: 0; }
+  .cta::after { content: ''; position: absolute; inset: var(--bz); border-radius: var(--radius); pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.32); }
+  .veil { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(14,24,38,.62), rgba(31,58,90,.42)); }
+  .copy { position: relative; z-index: 2; display: grid; gap: 1.25rem; justify-items: center; padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 6vw, 4rem); border-radius: 26px; margin: var(--bz); }
+  .copy .btn { margin: 0; background: rgba(14,24,38,.32); border-color: rgba(255,255,255,.45); text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  @media (max-width: 800px) { .cta { --bz: 5px; } }
+</style>

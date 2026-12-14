@@ -1,0 +1,562 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Arrow from '../components/Arrow.astro';
+import Hex from '../components/Hex.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import HexDivider from '../components/HexDivider.astro';
+import HexEdge from '../components/HexEdge.astro';
+import { img, video } from '../data/media';
+import { social } from '../data/site';
+const socialIcons: Record<string, string> = {
+  linkedin: 'M4.5 3.5h15a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z M8 10.5V17 M8 7.25v.01 M11.5 17v-6.5 M11.5 13.5a2.75 2.75 0 0 1 5.5 0V17',
+  instagram: 'M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z M17 7v.01',
+  facebook: 'M14.5 3.5h2.5V7h-2a1 1 0 0 0-1 1v2.5H17l-.5 3.5H14v6.5h-3.5V14H8v-3.5h2.5V7.5a4 4 0 0 1 4-4Z',
+  youtube: 'M6.5 5.5h11a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Z M10.25 9.25v5.5L15 12Z',
+};
+
+const pillars = [
+  ['01', 'Ejecución fundamentada en la experiencia real', 'Convertimos la estrategia en resultados tangibles. Priorizamos los procesos críticos, ejecutamos con consistencia y cerramos desviaciones a tiempo.'],
+  ['02', 'Un socio estratégico más allá de la manufactura', 'No solo fabricamos, nos integramos. Nos adaptamos a las estrategias de nuestros clientes B2B y OEM, proponiendo productos y soluciones exactas a sus necesidades.'],
+  ['03', 'Anticipación y resiliencia ante los desafíos', 'Pensamos a futuro y decidimos antes de que el entorno nos obligue. Reducimos lo complejo a lo esencial para enfocar nuestra energía de manera inteligente.'],
+  ['04', 'Una base construida sobre el cumplimiento y el detalle', 'La confianza se gana con hechos. En nuestro ecosistema, lo importante se revisa, se cuida y se hace bien desde un principio, ejecutando siempre con dueños claros y responsabilidad.'],
+];
+const uens = [
+  [img.welder, 'Soldador trabajando en una planta metalmecánica', 'UMO', 'Metalmecánica OEM', 'Somos el mejor proveedor de piezas metalmecánicas OEM. Nos destacamos por un diseño ágil y costo-eficiente, con capacidades clave en soldadura, doblado de tubería, troquelado y herramentales de bajo costo.', '/nuestras-uen/umo/', 'UMO'],
+  [img.seatProduction, 'Operaria en una línea de producción de asientos', 'THERMOLINER SEATS', 'Asientos para Vehículos Livianos', 'Innovamos en poliuretano para motocicletas, UTVs y ATVs. Llevamos un diseño al mercado en dos meses con moldes de bajo costo y alta flexibilidad en diseños, materiales y corridas cortas.', '/nuestras-uen/seki-thermoliner/', 'Thermoliner'],
+  [img.pillows, 'Cama con almohadas tejidas en tonos neutros', 'NUBO', 'Bienestar y Descanso', 'Masificamos tendencias en bienestar y descanso a base de poliuretano. Nos adaptamos a la estrategia B2B2C de cada cliente con inventario make to stock y corridas de bajo volumen para marcas propias o de terceros.', '/nuestras-uen/nubo/', 'Nubo'],
+];
+// Figura de pilares: hexágono central (04, la base) y tres adosados por su lado izquierdo (01–03).
+const R = 92, W = Math.sqrt(3) * R;
+const hexD = (r: number) => `M0 ${-r} ${(Math.sqrt(3) / 2 * r).toFixed(2)} ${-r / 2} ${(Math.sqrt(3) / 2 * r).toFixed(2)} ${r / 2} 0 ${r} ${(-Math.sqrt(3) / 2 * r).toFixed(2)} ${r / 2} ${(-Math.sqrt(3) / 2 * r).toFixed(2)} ${-r / 2}Z`;
+const cells = [
+  { x: -W / 2, y: -1.5 * R, label: 'Experiencia' },
+  { x: -W, y: 0, label: 'Socio estratégico' },
+  { x: -W / 2, y: 1.5 * R, label: 'Anticipación' },
+  { x: 0, y: 0, label: 'Cumplimiento' },
+].map((c, i) => {
+  const len = Math.hypot(c.x, c.y) || 1;
+  return { ...c, i, n: `0${i + 1}`, dx: (c.x / len) * 46, dy: (c.y / len) * 46 };
+});
+const figBox = `${(-1.5 * W - 24).toFixed(1)} ${(-2.5 * R - 24).toFixed(1)} ${(2 * W + 48).toFixed(1)} ${(5 * R + 48).toFixed(1)}`;
+const partners = Array.from({ length: 8 }, (_, i) => `Logo partner ${i + 1}`);
+const faqs = [
+  ['¿Qué es Grupo Avento?', 'Un ecosistema de empresas líderes comprometidas con la excelencia, que crea valor compartido y transforma industrias a través de la sinergia y la innovación.'],
+  ['¿En qué mercados operan?', 'Adaptamos nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.'],
+  ['¿Cuáles son sus unidades de negocio?', 'Tres unidades: UMO (metalmecánica OEM), SEKI / Thermoliner Seats (asientos en poliuretano para vehículos livianos) y NUBO (tendencias en bienestar y descanso).'],
+  ['¿Dónde están ubicados?', 'Nuestra sede está en Medellín, Colombia.'],
+  ['¿Cómo puedo contactarlos?', 'Escribiéndonos a contacto@grupoavento.com o desde el formulario de contacto del sitio.'],
+];
+const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades de negocio']];
+---
+<Layout header="none">
+  <section class="container bleed hero" id="presentacion" data-progress data-range="0,-0.6" data-hero>
+    <div class="shell" data-shell>
+      <div class="bg" data-bg>
+        <div class="bgin"><Photo video={video.hero} shade eager radius={false} /></div>
+        <HexEdge side="right" size={760} top="48%" tone="light" intro />
+      </div>
+      <svg class="rim" aria-hidden="true"><path class="o" data-rim-o /><path class="i" data-rim-i /></svg>
+    </div>
+    <Header variant="overlay" />
+    <div class="hero-copy">
+      <h1>Impulsamos Soluciones que transforman industrias y mejoran vidas</h1>
+      <p>Un ecosistema de empresas líderes comprometidas con la excelencia, creando valor compartido y transformando industrias a través de la sinergia y la innovación.</p>
+      <div class="actions">
+        <a class="btn light" href="/contacto/">Contáctanos <Arrow /></a>
+        <a class="btn glass" href="#portafolio">Nuestro portafolio</a>
+      </div>
+    </div>
+    <aside class="social" data-notch aria-label="Redes sociales">
+      <p><span>Síguenos</span>Conoce nuestro día a día</p>
+      <ul>
+        {social.map((s) => (
+          <li><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} de Grupo Avento (se abre en una pestaña nueva)`} title={s.name}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={socialIcons[s.icon]} /></svg>
+          </a></li>
+        ))}
+      </ul>
+    </aside>
+  </section>
+  <section class="container section has-edge hs" id="portafolio" data-hs>
+    <HexEdge side="right" size={520} top="30%" />
+    <div class="hs-stage">
+      <div class="split hs-head">
+        <h2>Un ecosistema diversificado <span class="accent">de soluciones industriales.</span></h2>
+        <div>
+          <p>Operamos bajo un mismo estándar de excelencia, adaptando nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.</p>
+          <a class="btn" href="/nuestras-uen/">Conoce nuestras UEN <Arrow /></a>
+        </div>
+      </div>
+      <div class="hs-view">
+        <ol class="hs-track" aria-label="Unidades de negocio">
+          {uens.map(([image, alt, brand, name, text, href, short], i) => (
+            <li class="slide" style={`--i:${i}`}>
+              <article class="uen-card">
+                <span class="idx" aria-hidden="true">0{i + 1}</span>
+                <strong class="brand">{brand}</strong>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                <a class="more" href={href}>Conoce {short} <Arrow /></a>
+              </article>
+              <div class="uen-img"><div class="par"><Photo image={image as ImageMetadata} alt={alt as string} sizes="(min-width: 1000px) 40vw, 85vw" /></div></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="hs-bar" aria-hidden="true">
+        <span class="hs-count"><b data-hs-n>01</b> / 0{uens.length}</span>
+        <span class="hs-line"><i></i></span>
+        <span class="hs-names">{uens.map(([, , brand]) => <span>{brand}</span>)}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section pillars-sec">
+    <div class="split">
+      <h2>Alineados. Flexibles. <span class="accent">Diseñados para perdurar.</span></h2>
+      <div>
+        <p>Conocemos la industria desde adentro. Nuestro enfoque está fundamentado en la experiencia real y en una disciplina operativa inquebrantable.</p>
+        <a class="btn" href="/modelo-avento/">Conoce nuestro modelo <Arrow /></a>
+      </div>
+    </div>
+    <div class="pillars" data-pillars>
+      <div class="fig-wrap" data-progress data-range="1,0.35">
+        <svg class="fig" viewBox={figBox} aria-hidden="true">
+          <defs>
+            <linearGradient id="pf-on" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".95" />
+              <stop offset="1" stop-color="#dbe6f3" stop-opacity=".85" />
+            </linearGradient>
+            <radialGradient id="pf-glow">
+              <stop offset="0" stop-color="#2f6aa8" stop-opacity=".22" />
+              <stop offset="1" stop-color="#2f6aa8" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle class="glow" r={R * 2.2} fill="url(#pf-glow)" />
+          {cells.slice(0, 3).map((c) => (
+            <path class="link" style={`--i:${c.i}`} d={`M${(c.x * .64).toFixed(1)} ${(c.y * .64).toFixed(1)} L${(c.x * .36).toFixed(1)} ${(c.y * .36).toFixed(1)}`} pathLength="1" />
+          ))}
+          {cells.map((c) => (
+            <g class:list={['cell', { core: c.i === 3 }]} style={`--i:${c.i}; --dx:${c.dx.toFixed(1)}px; --dy:${c.dy.toFixed(1)}px`} data-cell={c.i}>
+              <g class="pos" transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
+                <g class="in"><g class="sc">
+                  <path class="face" d={hexD(R - 7)} />
+                  <path class="rim" d={hexD(R - 7)} pathLength="1" />
+                  <path class="run" d={hexD(R - 7)} pathLength="1" />
+                  {c.i === 3 && <path class="inner" d={hexD(R - 19)} pathLength="1" />}
+                  {c.i === 3 && <path class="mark" d="M-11 -24 0 -17.5 11 -24M0 -17.5V-5" />}
+                  <text class="n" y={c.i === 3 ? 14 : -4}>{c.n}</text>
+                  <text class="lb" y={c.i === 3 ? 34 : 16}>{c.label}</text>
+                </g></g>
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <ol class="rows">
+        {pillars.map(([n, t, d], i) => (
+          <li class="row" tabindex="0" data-row={i}>
+            <span class="num">{n}</span>
+            <div><h3>{t}</h3><p>{d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="container"><HexDivider /></div>
+  <section class="container section results" id="indicadores">
+    <HexEdge side="right" size={520} top="96%" />
+    <div class="photo"><Photo image={img.businessmen} alt="Dos ejecutivos conversando en un espacio de oficina" /></div>
+    <div>
+      <h2>De la Intención a los <span class="accent">Resultados Reales</span></h2>
+      <p class="lead">Ejecutamos con consistencia y disciplina operativa.</p>
+      <p class="body">En Grupo Avento sabemos que una buena estrategia necesita una operación impecable. Por eso, aplicamos eficiencia, automatización y simplicidad para asegurar que cada proceso escale y se sostenga en el tiempo. No dejamos el éxito al azar; gestionamos el detalle para cuidar lo importante y hacerlo bien desde el principio.</p>
+      <dl class="stats">
+        {stats.map(([v, l]) => <div><dt><span data-count={parseInt(v)}>{parseInt(v)}</span>{v.replace(/[0-9]/g, '')}</dt><dd>{l}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <div class="container"><HexDivider /></div>
+  <section class="container section" id="partners">
+    <div class="split">
+      <h2>Alianzas que <span class="accent">fortalecen el ecosistema.</span></h2>
+      <p>Trabajamos junto a clientes, proveedores y aliados que comparten nuestro estándar de calidad, cumplimiento y ejecución.</p>
+    </div>
+    <div class="partners">
+      <div class="viewport">
+      <div class="marquee">
+        {/* Dos copias idénticas: la pista se desplaza el 50 % y vuelve al inicio sin salto. */}
+        {[0, 1].map((copy) => (
+          <ul class="set" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {partners.map((name) => <li class="ph" data-label={name}></li>)}
+          </ul>
+        ))}
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section has-edge" id="faqs">
+    <HexEdge side="left" size={520} top="55%" />
+    <div class="split">
+      <h2>Preguntas <span class="accent">frecuentes</span></h2>
+      <div class="faqs">
+        {faqs.map(([q, a], i) => (
+          <details open={i === 0} name="faq" data-faq>
+            <summary>{q}<span class="ic" aria-hidden="true"></span></summary>
+            <div class="ans"><p>{a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+<style>
+  /* Logos de aliados: carrusel infinito dentro de la card de vidrio, con bordes desvanecidos. */
+  .partners { margin-top: 2.5rem; padding: 1rem 0; border-radius: 24px; background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); overflow: hidden; }
+  .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+  .partners:hover .marquee, .partners:focus-within .marquee { animation-play-state: paused; }
+  .set { list-style: none; margin: 0; padding: 0 .5rem; display: flex; gap: 1rem; }
+  .set .ph { flex: none; width: 190px; height: 90px; border-radius: 16px; background: transparent; border: 1px dashed rgba(31,51,73,.22); }
+  .set .ph::after { color: var(--muted); inset: 50% auto auto 50%; transform: translate(-50%,-50%); white-space: nowrap; }
+  @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { animation: none; }
+    .viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .set[aria-hidden] { display: none; }
+  }
+  .faqs { display: grid; padding: .25rem 1.5rem; border-radius: 24px; background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  details:last-child { border-bottom: 0; }
+  details { border-bottom: 1px solid rgba(31,51,73,.1); padding: 1.2rem 0; }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: color .3s ease; }
+  summary:hover, details[open] summary { color: var(--accent); }
+  summary:focus:not(:focus-visible) { outline: none; }
+  summary::-webkit-details-marker { display: none; }
+  /* Icono +/– : la barra vertical gira y se pliega al abrir. */
+  .ic { position: relative; flex: none; width: 14px; height: 14px; }
+  .ic::before, .ic::after { content: ''; position: absolute; left: 0; top: 6.25px; width: 14px; height: 1.5px; border-radius: 1px; background: var(--gold-text); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .ic::after { transform: rotate(90deg); }
+  details[open] .ic::after { transform: rotate(180deg) scaleX(0); }
+  details[open] .ic::before { transform: rotate(180deg); }
+  details[data-closing] .ic::after { transform: rotate(90deg); }
+  details[data-closing] .ic::before { transform: none; }
+  details[data-closing] summary:not(:hover) { color: inherit; }
+  .ans { overflow: hidden; }
+  details p { font-size: .85rem; line-height: 1.65; padding-top: .75rem; color: var(--muted); }
+  /* Hero: card de vidrio a todo el alto de la pantalla. La esquina inferior derecha queda hueca
+     (muesca con esquinas redondeadas, recortada con clip-path desde JS) y ahí viven las redes sociales.
+     Sin JS se ve como una card normal con las redes encima. */
+  .hero { --p: 0; --bz: 7px; --r: var(--radius); position: relative; height: calc(100vh - 1.5rem); height: calc(100svh - 1.5rem); min-height: 560px; max-height: 1000px; margin-top: .75rem; display: flex; align-items: flex-end; color: #fff; }
+  .shell { position: absolute; inset: 0; border-radius: calc(var(--r) + var(--bz)); background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28)); }
+  .bg { position: absolute; inset: var(--bz); border-radius: var(--r); overflow: hidden; background: #15222f; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,14,24,.55) 0%, rgba(8,14,24,0) 62%); pointer-events: none; }
+  .bgin { position: absolute; inset: 0; transform: scale(calc(1 + var(--p) * .12)); transform-origin: 50% 40%; will-change: transform; }
+  /* Borde exterior blanco y filo de luz interior: siguen el contorno recortado */
+  .rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .rim path { fill: none; }
+  .rim .o { stroke: rgba(255,255,255,.95); stroke-width: 2; }
+  .rim .i { stroke: rgba(255,255,255,.3); stroke-width: 1; }
+  .hero-copy { position: relative; z-index: 1; padding: clamp(1.5rem, 4vw, 3.5rem); padding-top: 7rem; max-width: 820px; transform: translate3d(0, calc(var(--p) * -56px), 0); opacity: calc(1 - var(--p) * 1.25); will-change: transform, opacity; }
+  /* Redes en la muesca: sobre el fondo de la página, alineadas con el borde del contenido. */
+  .social { position: absolute; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 1.25rem; padding: .85rem 0 0 1.25rem; color: var(--text); }
+  .social p { display: grid; font-size: .78rem; line-height: 1.35; color: var(--muted); }
+  .social p span { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+  .social ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .45rem; }
+  .social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--navy); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); transition: transform .35s cubic-bezier(.2,.7,.2,1), color .25s, border-color .25s, background .25s; }
+  .social a:hover, .social a:focus-visible { transform: translateY(-3px); color: var(--accent); border-color: rgba(47,106,168,.35); background: rgba(255,255,255,.8); }
+  .social svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 700px) {
+    .hero { --bz: 5px; min-height: 600px; }
+    .social p { display: none; }
+    .social a { width: 40px; height: 40px; }
+    .hero-copy { padding-bottom: calc(var(--nh, 64px) + 1.5rem); }
+  }
+  .hero-copy::before { content: ''; display: block; width: 48px; height: 3px; background: var(--g-pill); border-radius: 2px; margin-bottom: 1.25rem; }
+  .hero-copy h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .hero-copy p { font-size: .98rem; line-height: 1.65; margin-top: 1rem; max-width: 600px; color: rgba(255,255,255,.9); }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .actions .btn { margin: 0; }
+  .brand { font-size: .72rem; letter-spacing: .14em; color: var(--gold-text); }
+  /* Pilares: figura de hexágonos fija (sticky) junto a la lista; cada pilar ilumina su celda. */
+  .pillars { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; align-items: start; }
+  .fig-wrap { --p: 1; position: sticky; top: max(1.5rem, calc(50vh - 290px)); }
+  .fig { display: block; width: 100%; max-width: min(420px, calc((100vh - 4rem) / 1.385)); height: auto; overflow: visible; margin-inline: auto; }
+  .fig text { text-anchor: middle; dominant-baseline: middle; font-family: inherit; }
+  .glow { opacity: calc(var(--p) * .9); transform: scale(calc(.6 + .4 * var(--p))); transform-box: fill-box; transform-origin: center; transition: opacity .8s ease; }
+  /* Ensamblaje ligado al scroll: las celdas llegan desde fuera hacia el centro, una tras otra. */
+  .cell { --k: clamp(0, calc((var(--p) - var(--i) * .12) * 2.6), 1); opacity: calc(.15 + .85 * var(--k)); transform: translate(calc((1 - var(--k)) * var(--dx)), calc((1 - var(--k)) * var(--dy))); cursor: pointer; }
+  .cell.core { --k: clamp(0, calc(var(--p) * 1.6), 1); }
+  .sc { transform-box: fill-box; transform-origin: center; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .face { fill: rgba(255,255,255,.38); stroke: none; transition: fill .6s ease; }
+  .rim { fill: none; stroke: rgba(31,51,73,.2); stroke-width: 1.2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--k)); transition: stroke .6s ease; }
+  .run { fill: none; stroke: #2f6aa8; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: .1 .9; opacity: 0; transition: opacity .6s ease; }
+  .inner { fill: none; stroke: rgba(176,128,36,.45); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - .45) * 2.2), 1)); }
+  .mark { fill: none; stroke: rgba(176,128,36,.75); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .n { font-size: 11px; font-weight: 600; letter-spacing: .14em; fill: var(--muted); transition: fill .6s ease; }
+  .lb { font-size: 12.5px; font-weight: 500; fill: rgba(18,18,18,.55); transition: fill .6s ease; }
+  .link { fill: none; stroke: rgba(176,128,36,.8); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: .18 .12; stroke-dashoffset: 0; opacity: 0; transition: opacity .6s ease; }
+  /* Celda activa */
+  .cell.on .sc { transform: scale(1.045); }
+  .cell.on .face { fill: url(#pf-on); }
+  .cell.on .rim { stroke: rgba(47,106,168,.55); }
+  .cell.on .run { opacity: .9; }
+  .cell.on .n { fill: var(--gold-text); }
+  .cell.on .lb { fill: var(--navy); }
+  .cell.core.on .run { stroke: #b08024; }
+  .link.on { opacity: 1; }
+  /* Movimiento continuo y suave, solo mientras la sección está en pantalla. */
+  @media (prefers-reduced-motion: no-preference) {
+    .run { animation: pf-run 5.5s linear infinite; animation-play-state: paused; }
+    .link { animation: pf-flow 1.8s linear infinite; animation-play-state: paused; }
+    .pos > .in { animation: pf-float 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.7s); animation-play-state: paused; }
+    .glow { animation: pf-breathe 6s ease-in-out infinite; animation-play-state: paused; }
+    .pillars.live .run, .pillars.live .link, .pillars.live .pos > .in, .pillars.live .glow { animation-play-state: running; }
+  }
+  @keyframes pf-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes pf-flow { from { stroke-dashoffset: .3; } to { stroke-dashoffset: 0; } }
+  @keyframes pf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes pf-breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .row { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; padding: clamp(1.4rem, 3vh, 2.1rem) 1.5rem; border-radius: 16px; border-bottom: 1px solid #d3d3d3; cursor: default; }
+  .row { background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)) top left / 100% 0 no-repeat; transition: background-size .55s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, opacity .5s ease; }
+  .row.on, .row:focus-visible { background-size: 100% 100%; box-shadow: var(--glass-sh); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); outline: none; }
+  .row > div { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .row.on > div { transform: translateX(6px); }
+  .row .num { color: var(--muted); padding-top: .2rem; font-size: .8rem; letter-spacing: .1em; transition: color .4s ease; }
+  .row.on .num { color: var(--gold-text); }
+  .row h3 { font-size: 1.15rem; }
+  .row p { font-size: .82rem; margin-top: .35rem; line-height: 1.65; opacity: .8; max-width: 620px; }
+  @media (max-width: 900px) {
+    .pillars { grid-template-columns: 1fr; gap: 1.5rem; }
+    .fig-wrap { position: static; }
+    .fig { max-width: 340px; }
+  }
+  .results { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .photo { min-height: 460px; height: 100%; }
+  .lead { font-weight: 600; font-size: .95rem; margin-top: .75rem; }
+  .body { font-size: .9rem; line-height: 1.75; margin-top: 1rem; color: #2f2f2f; }
+  .stats { display: flex; gap: 0; margin: 2.5rem 0 0; text-align: center; justify-content: space-between; padding: 1.5rem .5rem; border-radius: 22px; background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .stats > div { flex: 1; }
+  .stats > div + div { border-left: 1px solid #d3d3d3; }
+  .stats dt { font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.02em; font-weight: 500; color: var(--accent); background: var(--g-accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+  .stats dd { margin: .25rem 0 0; font-size: .75rem; }
+  @media (max-width: 800px) { .results { grid-template-columns: 1fr; gap: 2rem; } }
+  /* Portafolio: por defecto (móvil, sin JS, movimiento reducido) es un carrusel deslizable.
+     Con .pin (escritorio) la sección se alarga y el scroll vertical desplaza las UEN en horizontal. */
+  .hs-view { margin-top: 2.5rem; }
+  .hs-track { list-style: none; margin: 0; padding: .25rem 0 .75rem; display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hs-track::-webkit-scrollbar { display: none; }
+  .slide { scroll-snap-align: start; display: grid; grid-template-rows: auto 240px; gap: .75rem; }
+  .uen-card { position: relative; background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-radius: var(--radius); padding: clamp(1.4rem, 2.2vw, 1.9rem); display: flex; flex-direction: column; gap: .5rem; justify-content: center; color: var(--text); overflow: hidden; }
+  .uen-card p { font-size: .82rem; line-height: 1.7; color: #3d3d3d; max-width: 440px; }
+  .uen-card h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  .idx { margin-bottom: .35rem; font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
+  .more { display: inline-flex; align-items: center; gap: .5rem; margin-top: .6rem; font-size: .8rem; font-weight: 600; color: var(--accent); }
+  .more :global(svg) { width: 18px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .more:hover :global(svg) { transform: translateX(4px); }
+  .uen-img { position: relative; border-radius: var(--radius); overflow: hidden; background: #2b394b; }
+  .par { position: absolute; inset: 0; }
+  .hs-bar { display: none; }
+  .hs.pin { padding-block: 0; }
+  .hs.pin .hs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.5rem, 4vh, 3rem); }
+  .hs.pin .hs-view { margin-top: clamp(1.5rem, 4vh, 2.75rem); }
+  .hs.pin .hs-track { display: flex; overflow: visible; gap: clamp(1rem, 2vw, 1.75rem); padding: 0; will-change: transform; }
+  .hs.pin .slide { --a: 1; --o: 0; flex: none; width: min(74%, 1020px); min-height: clamp(260px, 36vh, 340px); grid-template-rows: none; grid-template-columns: .95fr 1.25fr; align-items: stretch; gap: clamp(.75rem, 1.4vw, 1.25rem); opacity: calc(.38 + .62 * var(--a)); transform: scale(calc(.955 + .045 * var(--a))); transform-origin: 0 50%; }
+  .hs.pin .uen-card > * { transform: translate3d(calc((1 - var(--a)) * 26px), 0, 0); }
+  .hs.pin .uen-card > .idx { transform: none; }
+  .hs.pin .par { inset: 0 -9%; transform: translate3d(calc(var(--o) * -7%), 0, 0) scale(calc(1.06 - .06 * var(--a))); }
+  .hs.pin .hs-bar { display: flex; align-items: center; gap: 1.25rem; margin-top: clamp(1.25rem, 3.5vh, 2.25rem); font-size: .72rem; letter-spacing: .14em; color: var(--muted); }
+  .hs-count { font-variant-numeric: tabular-nums; }
+  .hs-count b { color: var(--navy); font-weight: 600; }
+  .hs-line { position: relative; flex: 1; max-width: 320px; height: 1px; background: rgba(31,51,73,.16); overflow: hidden; }
+  .hs-line i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), #b08024); transform-origin: 0 50%; transform: scaleX(var(--hp, 0)); }
+  .hs-names { display: flex; gap: 1.25rem; }
+  .hs-names span { transition: color .4s ease; }
+  .hs-names span.on { color: var(--gold-text); }
+</style>
+<script>
+  // Hero: recorta la esquina inferior derecha al tamaño de la caja de redes, con todas las esquinas redondeadas.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const shell = hero.querySelector<HTMLElement>('[data-shell]')!;
+    const bg = hero.querySelector<HTMLElement>('[data-bg]')!;
+    const notch = hero.querySelector<HTMLElement>('[data-notch]')!;
+    const rimO = hero.querySelector<SVGPathElement>('[data-rim-o]')!;
+    const rimI = hero.querySelector<SVGPathElement>('[data-rim-i]')!;
+    // Contorno de una card W×H con muesca w×h abajo a la derecha: esquinas convexas de radio R e interior de radio r.
+    const outline = (x: number, y: number, W: number, H: number, w: number, h: number, R: number, r: number) => {
+      const X = x + W, Y = y + H;
+      return `M${x + R} ${y}H${X - R}A${R} ${R} 0 0 1 ${X} ${y + R}V${Y - h - R}A${R} ${R} 0 0 1 ${X - R} ${Y - h}` +
+        `H${X - w + r}A${r} ${r} 0 0 0 ${X - w} ${Y - h + r}V${Y - R}A${R} ${R} 0 0 1 ${X - w - R} ${Y}` +
+        `H${x + R}A${R} ${R} 0 0 1 ${x} ${Y - R}V${y + R}A${R} ${R} 0 0 1 ${x + R} ${y}Z`;
+    };
+    const shape = () => {
+      const cs = getComputedStyle(hero);
+      const bz = parseFloat(cs.getPropertyValue('--bz')) || 7;
+      const R = parseFloat(cs.getPropertyValue('--radius')) || 22;
+      const W = shell.offsetWidth, H = shell.offsetHeight, w = notch.offsetWidth, h = notch.offsetHeight;
+      hero.style.setProperty('--nh', `${h}px`);
+      const Ro = R + bz, r = 14;
+      const outer = outline(0, 0, W, H, w, h, Ro, r);
+      const inner = outline(0, 0, W - 2 * bz, H - 2 * bz, w, h, R, r + bz);
+      shell.style.clipPath = `path('${outer}')`;
+      bg.style.clipPath = `path('${inner}')`;
+      shell.style.borderRadius = bg.style.borderRadius = '0';
+      rimO.setAttribute('d', outline(.5, .5, W - 1, H - 1, w, h, Ro, r));
+      rimI.setAttribute('d', outline(bz + .5, bz + .5, W - 2 * bz - 1, H - 2 * bz - 1, w, h, R, r + bz));
+    };
+    const ro = new ResizeObserver(shape);
+    ro.observe(shell); ro.observe(notch);
+  }
+  // FAQ: solo una pregunta abierta a la vez, con animación de apertura y cierre (altura + fundido).
+  // Sin JS o con movimiento reducido, el atributo name="faq" del <details> nativo ya mantiene una sola abierta.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    const items = [...document.querySelectorAll<HTMLDetailsElement>('[data-faq]')];
+    const anims = new Map<HTMLDetailsElement, Animation>();
+    const ansOf = (d: HTMLDetailsElement) => d.querySelector<HTMLElement>('.ans')!;
+    // El cierre nativo exclusivo sería instantáneo: se quita name y se gestiona aquí para poder animarlo.
+    items.forEach((d) => d.removeAttribute('name'));
+    const close = (d: HTMLDetailsElement) => {
+      const ans = ansOf(d);
+      const from = ans.getBoundingClientRect().height;
+      anims.get(d)?.cancel();
+      d.dataset.closing = '1';
+      const a = ans.animate({ height: [`${from}px`, '0px'], opacity: [1, 0] }, { duration: 380, easing: ease });
+      a.onfinish = () => { d.open = false; delete d.dataset.closing; };
+      anims.set(d, a);
+    };
+    const open = (d: HTMLDetailsElement) => {
+      const ans = ansOf(d);
+      // un <details> cerrado conserva el tamaño de su contenido oculto: partir de 0
+      const from = d.open ? ans.getBoundingClientRect().height : 0;
+      anims.get(d)?.cancel();
+      delete d.dataset.closing;
+      d.open = true;
+      const a = ans.animate({ height: [`${from}px`, `${ans.scrollHeight}px`] }, { duration: 480, easing: ease });
+      (ans.firstElementChild as HTMLElement).animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 420, delay: 80, easing: ease, fill: 'backwards' });
+      anims.set(d, a);
+    };
+    items.forEach((d) => {
+      d.querySelector('summary')!.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (d.open && !d.dataset.closing) { close(d); return; }
+        items.forEach((o) => { if (o !== d && o.open && !o.dataset.closing) close(o); });
+        open(d);
+      });
+    });
+  }
+  // Pilares: el pilar que cruza el centro de la pantalla (o el que tiene el cursor) activa su hexágono.
+  const pw = document.querySelector<HTMLElement>('[data-pillars]');
+  if (pw) {
+    const rows = [...pw.querySelectorAll<HTMLElement>('[data-row]')];
+    const cells = [...pw.querySelectorAll<SVGGElement>('[data-cell]')];
+    const links = [...pw.querySelectorAll<SVGPathElement>('.link')];
+    let hover = -1, seen = 0;
+    const set = (i: number) => {
+      rows.forEach((r, j) => r.classList.toggle('on', j === i));
+      cells.forEach((c, j) => c.classList.toggle('on', j === i));
+      // al llegar a la base (04), las tres celdas se conectan con el centro
+      links.forEach((l, j) => l.classList.toggle('on', i === j || i === 3));
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) seen = rows.indexOf(e.target as HTMLElement); });
+      if (hover < 0) set(seen);
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach((r) => io.observe(r));
+    const pick = (i: number) => { hover = i; set(i); };
+    const drop = () => { hover = -1; set(seen); };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => pick(i)); r.addEventListener('pointerleave', drop); r.addEventListener('focus', () => pick(i)); r.addEventListener('blur', drop); });
+    cells.forEach((c, i) => { c.addEventListener('pointerenter', () => pick(i)); c.addEventListener('pointerleave', drop); });
+    // las animaciones continuas solo corren con la sección en pantalla
+    new IntersectionObserver(([e]) => pw.classList.toggle('live', e.isIntersecting)).observe(pw);
+    set(0);
+  }
+
+  // Desplazamiento horizontal ligado al scroll vertical (sin bloquear el scroll nativo).
+  // El track sigue al scroll con un suavizado exponencial y solo se anima mientras la sección está en pantalla.
+  const sec = document.querySelector<HTMLElement>('[data-hs]');
+  const ok = matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+  if (sec) {
+    const track = sec.querySelector<HTMLElement>('.hs-track')!;
+    const view = sec.querySelector<HTMLElement>('.hs-view')!;
+    const slides = [...sec.querySelectorAll<HTMLElement>('.slide')];
+    const line = sec.querySelector<HTMLElement>('.hs-line')!;
+    const num = sec.querySelector<HTMLElement>('[data-hs-n]')!;
+    const names = [...sec.querySelectorAll<HTMLElement>('.hs-names span')];
+    let dist = 0, stops: number[] = [], step = 1, x = 0, target = 0, last = 0, raf = 0, inView = false, active = -1;
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    function measure() {
+      sec!.classList.toggle('pin', ok.matches);
+      if (!ok.matches) { sec!.style.height = ''; track.style.transform = ''; slides.forEach((s) => s.removeAttribute('style')); return; }
+      track.style.transform = 'none';
+      // Medidas de layout (offset*), que no se ven afectadas por la escala de las diapositivas.
+      const x0 = slides[0].offsetLeft, end = slides[slides.length - 1];
+      dist = Math.max(0, end.offsetLeft + end.offsetWidth - x0 - view.clientWidth);
+      stops = slides.map((s) => Math.min(s.offsetLeft - x0, dist));
+      step = slides.length > 1 ? slides[1].offsetLeft - x0 : 1;
+      // 1 px de scroll vertical ≈ 1,3 px de recorrido; más un tramo de reposo al inicio y al final.
+      sec!.style.height = `${innerHeight + dist * 1.3 + innerHeight * 0.35}px`;
+      read(); x = target; paint();
+    }
+    function read() {
+      const r = sec!.getBoundingClientRect();
+      const run = r.height - innerHeight;
+      const hold = innerHeight * 0.175;
+      target = clamp((-r.top - hold) / Math.max(1, run - 2 * hold)) * dist;
+    }
+    function paint() {
+      track.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`;
+      const p = dist ? x / dist : 0;
+      line.style.setProperty('--hp', p.toFixed(4));
+      let best = 0;
+      slides.forEach((s, i) => {
+        const o = (x - stops[i]) / step;
+        s.style.setProperty('--a', clamp(1 - Math.abs(o)).toFixed(3));
+        s.style.setProperty('--o', clamp(o, -1, 1).toFixed(3));
+        if (Math.abs(o) < Math.abs((x - stops[best]) / step)) best = i;
+      });
+      if (best !== active) {
+        active = best;
+        num.textContent = String(best + 1).padStart(2, '0');
+        names.forEach((n, i) => n.classList.toggle('on', i === best));
+      }
+    }
+    function tick(t: number) {
+      const dt = Math.min(64, t - (last || t)); last = t;
+      x += (target - x) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(target - x) < 0.3) x = target;
+      paint();
+      raf = x !== target ? requestAnimationFrame(tick) : 0;
+      if (!raf) last = 0;
+    }
+    function onScroll() {
+      if (!inView || !ok.matches) return;
+      read();
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; onScroll(); }).observe(sec);
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', measure);
+    ok.addEventListener('change', measure);
+    // Teclado: al enfocar un enlace de una UEN fuera de pantalla, llevar el scroll hasta ella.
+    sec.addEventListener('focusin', (e) => {
+      if (!ok.matches) return;
+      const i = slides.findIndex((s) => s.contains(e.target as Node));
+      if (i < 0) return;
+      const r = sec!.getBoundingClientRect();
+      const hold = innerHeight * 0.175;
+      const run = r.height - innerHeight - 2 * hold;
+      scrollTo({ top: scrollY + r.top + hold + (dist ? stops[i] / dist : 0) * run, behavior: 'instant' as ScrollBehavior });
+    });
+    measure();
+    document.fonts?.ready.then(measure);
+  }
+</script>

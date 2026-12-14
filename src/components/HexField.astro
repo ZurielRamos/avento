@@ -1,0 +1,44 @@
+---
+// Retícula de panal con líneas finas, sin movimiento propio: el único cambio es un leve desplazamiento
+// ligado a --p (progreso de scroll del contenedor). Solo SVG estático + transform.
+interface Props { preset?: 'hero' | 'cta' }
+const { preset = 'hero' } = Astro.props;
+const S = 34.64;
+const cell = (cx: number, cy: number, k = 1.5) => Array.from({ length: 6 }, (_, i) => {
+  const a = (-90 + 60 * i) * Math.PI / 180;
+  return `${(cx + (S - k) * Math.cos(a)).toFixed(2)},${(cy + (S - k) * Math.sin(a)).toFixed(2)}`;
+}).join(' ');
+// Celdas resaltadas (coinciden con el centro de las celdas de la retícula).
+const marked = [
+  { x: 510, y: 242.48, tone: 'gold' },
+  { x: 540, y: 190.52, tone: 'glass' },
+  { x: 480, y: 294.44, tone: 'glass' },
+];
+const id = `lat-${preset}`;
+---
+<div class:list={['lattice', preset]} aria-hidden="true">
+  <svg viewBox={preset === 'hero' ? '0 0 720 640' : '0 0 1200 420'} preserveAspectRatio={preset === 'hero' ? 'xMaxYMid slice' : 'xMidYMid slice'}>
+    <defs>
+      <pattern id={id} width="60" height="103.92" patternUnits="userSpaceOnUse">
+        <path d="M30 0 60 17.32V51.96L30 69.28 0 51.96V17.32ZM30 69.28V103.92" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round" />
+      </pattern>
+      <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22" /><stop offset="1" stop-color="#fff" stop-opacity=".04" /></linearGradient>
+      <linearGradient id={`${id}-o`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6e" stop-opacity=".55" /><stop offset="1" stop-color="#e3aa3b" stop-opacity=".18" /></linearGradient>
+    </defs>
+    <rect class="grid" width="100%" height="100%" fill={`url(#${id})`} />
+    {preset === 'hero' && marked.map((m) => (
+      <polygon points={cell(m.x, m.y)} fill={`url(#${id}-${m.tone === 'gold' ? 'o' : 'g'})`} stroke={m.tone === 'gold' ? '#f3cd6e' : '#fff'} stroke-opacity={m.tone === 'gold' ? .85 : .4} stroke-width="1.2" stroke-linejoin="round" />
+    ))}
+  </svg>
+</div>
+<style>
+  .lattice { position: absolute; z-index: 1; pointer-events: none; animation: latin 1.6s ease both; }
+  .lattice.hero { inset: -6% 0 -6% 38%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; transform: translate3d(0, calc(var(--p, 0) * -48px), 0); will-change: transform; }
+  .lattice.cta { inset: 0; -webkit-mask-image: radial-gradient(ellipse 55% 85% at 50% 50%, transparent 30%, #000 100%); mask-image: radial-gradient(ellipse 55% 85% at 50% 50%, transparent 30%, #000 100%); }
+  .lattice svg { width: 100%; height: 100%; display: block; }
+  .grid { opacity: .30; }
+  .cta .grid { opacity: .22; }
+  @keyframes latin { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lattice { animation: none; transform: none !important; } }
+  @media (max-width: 800px) { .lattice.hero { inset: -6% -30% -6% 20%; } }
+</style>

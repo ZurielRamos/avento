@@ -1,0 +1,258 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import NavIcon from './NavIcon.astro';
+import { nav } from '../data/site';
+import { iconFor } from '../data/icons';
+const { variant = 'plain' } = Astro.props; // 'plain' | 'overlay'
+const overlay = variant === 'overlay';
+const p = Astro.url.pathname;
+const isActive = (s: (typeof nav)[number]) =>
+  s.href === '/' ? p === '/' : p.startsWith(s.href) || s.items.some((i) => !i.href.includes('#') && p.startsWith(i.href));
+const main = nav.filter((s) => !s.cta && !s.hideInNav);
+const cta = nav.find((s) => s.cta)!;
+---
+<header class:list={['site-header', { overlay }]} data-header>
+  <Logo light={overlay} />
+  <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>Menú</button>
+  <div class="mega-bg" aria-hidden="true"></div>
+  <nav id="primary-nav" aria-label="Principal">
+    <ul class="pill">
+      {main.map((s) => (
+        <li class="item">
+          <a class="top" href={s.href} aria-current={isActive(s) ? 'page' : undefined}>
+            {s.short}
+            <svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+          </a>
+          <div class="mega">
+            <div class="mega-inner">
+              <div class="mega-intro">
+                <span class="eyebrow">{s.subtitle}</span>
+                <strong class="mega-title">{s.title}</strong>
+                <p>{s.description}</p>
+                <a class="btn" href={s.href}>Ver sección <Arrow /></a>
+              </div>
+              <ul class="mega-links">
+                {s.items.map((i) => (
+                  <li>
+                    <a href={i.href}>
+                      <span class="ico"><NavIcon name={iconFor(i.href)} /></span>
+                      <span class="txt"><strong>{i.title}</strong><small>{i.description}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="cta-item" data-cta>
+      <a class:list={['btn', 'cta', { light: overlay }]} href={cta.href}>Contáctanos <Arrow /></a>
+    </div>
+  </nav>
+</header>
+<style>
+  .site-header { position: relative; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+  .site-header.overlay { position: absolute; inset: 0 0 auto 0; }
+  /* Barra fija (aparece al subir). El vidrio va en ::before para no crear un bloque contenedor ni anidar backdrop-filter. */
+  .site-header.stuck { position: fixed; z-index: 60; top: .75rem; left: var(--gutter); right: var(--gutter); max-width: var(--max); margin-inline: auto; padding: .55rem .6rem .55rem 1.1rem; transform: translate3d(0, calc(-100% - 1.5rem), 0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .site-header.stuck::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 0 #fff, 0 18px 40px -22px rgba(31,51,73,.45); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+  .site-header.stuck.shown { transform: none; }
+  .site-header.no-trans { transition: none !important; }
+  @media (max-width: 1100px) { .site-header.stuck::before { border-radius: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .site-header.stuck { transition: none; } }
+  nav { display: contents; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .pill { display: flex; gap: .1rem; margin-inline: auto; background: var(--g-pill); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 22px -12px rgba(150,105,20,.55); padding: .25rem; border-radius: 999px; }
+  .top { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 999px; color: #fff; font-size: .85rem; font-weight: 600; white-space: nowrap; transition: background .2s; }
+  .chev { width: 9px; opacity: .7; transition: transform .2s; }
+  .top[aria-current] { background: #fff; color: #000; }
+  .item:hover > .top:not([aria-current]), .item:has(:focus-visible) > .top:not([aria-current]) { background: rgba(255,255,255,.28); }
+  .item:hover > .top .chev, .item:has(:focus-visible) > .top .chev { transform: rotate(180deg); }
+  .btn.cta { margin: 0; font-size: .88rem; padding: .65rem 1.25rem; gap: .65rem; }
+  .btn.cta :global(svg) { width: 20px; }
+
+  /* Escritorio: todos los paneles comparten la misma posición (centrada bajo el header)
+     y un fondo común que cambia de tamaño al pasar de un menú a otro. */
+  .mega { position: absolute; top: calc(100% + .75rem); left: calc(50% - 350px); width: 700px; z-index: 2; color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(var(--dx, 0)); transition: opacity .22s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
+  .mega.active { --dx: 0px; opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .mega.no-anim, .mega.no-anim * { transition: none !important; }
+  .mega-bg { position: absolute; top: calc(100% + .75rem); left: calc(50% - 350px); width: 700px; height: 0; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%); border: 1px solid rgba(255,255,255,.7); border-radius: 22px; box-shadow: 0 30px 60px -24px rgba(15,25,40,.45), 0 0 0 1px rgba(15,25,40,.04); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px) scale(.985); transform-origin: var(--cx, 50%) 0; z-index: 1; }
+  .mega-bg.ready { transition: height .35s cubic-bezier(.2,.7,.2,1), opacity .22s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
+  .mega-bg.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .mega-bg::before { content: ''; position: absolute; top: -6px; left: var(--cx, 50%); width: 14px; height: 14px; margin-left: -7px; background: rgba(255,255,255,.88); clip-path: polygon(0 0, 100% 0, 0 100%); border-radius: 3px 0 0 0; transform: rotate(45deg); transition: left .35s cubic-bezier(.2,.7,.2,1); }
+  .mega-bg.ready::before { transition: left .35s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { .mega, .mega-bg, .mega-bg::before { transition-duration: 0s !important; } }
+  .mega-inner { display: grid; grid-template-columns: 250px 1fr; gap: .75rem; padding: .75rem; }
+  .mega-intro { background: rgba(31,51,73,.05); border: 1px solid rgba(31,51,73,.06); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .eyebrow { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); }
+  .mega-title { font-size: 1.1rem; font-weight: 500; line-height: 1.25; }
+  .mega-intro p { font-size: .78rem; color: var(--muted); }
+  .mega-intro .btn { margin-top: .6rem; font-size: .75rem; padding: .5rem 1rem; }
+  .mega-links { display: grid; gap: .1rem; align-content: center; padding-right: .5rem; }
+  .mega-links a { display: flex; gap: .7rem; align-items: center; padding: .55rem .65rem; border-radius: 12px; transition: background .15s; }
+  .mega-links a:hover, .mega-links a:focus-visible { background: rgba(31,51,73,.06); outline: none; }
+  .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(31,51,73,.07); display: grid; place-items: center; transition: background .15s; }
+  .ico :global(.navicon) { width: 19px; height: 19px; color: var(--navy); transition: transform .3s cubic-bezier(.2,.7,.2,1), color .2s; }
+  .mega-links a:hover .ico { background: rgba(31,51,73,.14); }
+  .mega-links a:hover .ico :global(.navicon), .mega-links a:focus-visible .ico :global(.navicon) { color: var(--accent); transform: scale(1.08); }
+  .txt { display: grid; gap: .1rem; }
+  .txt strong { font-size: .84rem; font-weight: 600; }
+  .txt small { font-size: .72rem; color: var(--muted); line-height: 1.35; }
+
+  @media (min-width: 1101px) {
+    .pill { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 14px 32px -18px rgba(0,0,0,.55); /* sin backdrop-filter: crearía un bloque contenedor y desplazaría los megamenús */ }
+    .top[aria-current] { background: rgba(255,255,255,.26); color: #fff; }
+    .item:hover > .top:not([aria-current]), .item:has(:focus-visible) > .top:not([aria-current]) { background: rgba(255,255,255,.18); }
+    .site-header:not(.overlay) .pill { background: rgba(255,255,255,.5); border-color: rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 12px 28px -18px rgba(31,51,73,.4); }
+    .site-header:not(.overlay) .top { color: var(--navy); }
+    .site-header:not(.overlay) .top[aria-current] { background: rgba(255,255,255,.95); }
+    .site-header:not(.overlay) .item:hover > .top:not([aria-current]), .site-header:not(.overlay) .item:has(:focus-visible) > .top:not([aria-current]) { background: rgba(255,255,255,.7); }
+    /* En la barra fija el nav va directo sobre el vidrio, sin card propia. */
+    .site-header.stuck .pill { background: none; border-color: transparent; box-shadow: none; }
+    .site-header.stuck .top[aria-current] { background: rgba(31,51,73,.08); }
+    .site-header.stuck .item:hover > .top:not([aria-current]), .site-header.stuck .item:has(:focus-visible) > .top:not([aria-current]) { background: rgba(31,51,73,.05); }
+  }
+  .burger { display: none; margin-left: auto; background: rgba(31,51,73,.08); color: var(--navy); border: 1px solid rgba(31,51,73,.2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; padding: .5rem 1rem; font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
+
+  @media (max-width: 1100px) {
+    .burger { display: block; }
+    nav { display: none; position: absolute; top: calc(100% + .25rem); left: .75rem; right: .75rem; max-height: calc(100svh - 6rem); overflow: auto; overscroll-behavior: contain; background: #fff; color: var(--text); border-radius: 22px; padding: 1rem; box-shadow: 0 24px 60px -20px rgba(15,25,40,.35); }
+    .site-header[data-open] nav { display: block; }
+    .pill { flex-direction: column; background: none; padding: 0; border-radius: 0; }
+    .top { color: var(--text); font-size: 1rem; padding: .75rem .5rem; border-radius: 12px; }
+    .top[aria-current] { background: var(--bg); }
+    .chev { display: none; }
+    .mega-bg { display: none; }
+    .mega { position: static; width: auto; opacity: 1; visibility: visible; pointer-events: auto; transform: none; padding: 0 0 .5rem .5rem; }
+    .mega-inner { display: block; box-shadow: none; padding: 0; background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .mega::before, .mega::after { display: none; }
+    .site-header.overlay .burger { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.4); }
+    .mega-intro { display: none; }
+    .mega-links a { padding: .45rem .5rem; }
+    .txt small, .ico { display: none; }
+    .cta-item { margin-top: .75rem; }
+    .btn.cta, .btn.cta.light { background: rgba(31,51,73,.08); color: var(--navy); border-color: rgba(31,51,73,.2); width: 100%; justify-content: center; }
+  }
+</style>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = header?.querySelector<HTMLButtonElement>('[data-burger]');
+  burger?.addEventListener('click', () => {
+    const open = header!.toggleAttribute('data-open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  const desktop = matchMedia('(min-width: 1101px)');
+  const bg = header?.querySelector<HTMLElement>('.mega-bg');
+  const items = [...(header?.querySelectorAll<HTMLElement>('.item') ?? [])];
+  let current = -1;
+  let timer: number | undefined;
+  const panel = (i: number) => items[i].querySelector<HTMLElement>('.mega')!;
+  const ro = new ResizeObserver(() => {
+    if (current < 0 || !bg) return;
+    bg.style.height = `${(panel(current).firstElementChild as HTMLElement).offsetHeight}px`;
+  });
+  function show(i: number) {
+    clearTimeout(timer);
+    if (!desktop.matches || !bg || i === current) return;
+    const next = panel(i);
+    const wasOpen = current >= 0;
+    const dir = wasOpen ? Math.sign(i - current) : 0;
+    if (wasOpen) {
+      const prev = panel(current);
+      prev.style.setProperty('--dx', `${-dir * 28}px`);
+      prev.classList.remove('active');
+    }
+    next.classList.add('no-anim');
+    next.style.setProperty('--dx', `${dir * 28}px`);
+    void next.offsetWidth;
+    next.classList.remove('no-anim');
+    next.classList.add('active');
+    next.style.setProperty('--dx', '0px');
+    const inner = next.firstElementChild as HTMLElement;
+    const hostLeft = header!.getBoundingClientRect().left + header!.offsetWidth / 2 - 350;
+    const trigger = items[i].firstElementChild as HTMLElement;
+    const r = trigger.getBoundingClientRect();
+    bg.style.setProperty('--cx', `${Math.min(670, Math.max(30, r.left + r.width / 2 - hostLeft))}px`);
+    bg.style.height = `${inner.offsetHeight}px`;
+    ro.disconnect();
+    ro.observe(inner);
+    if (!wasOpen) {
+      bg.classList.remove('ready');
+      void bg.offsetWidth;
+    }
+    bg.classList.add('open');
+    requestAnimationFrame(() => bg.classList.add('ready'));
+    current = i;
+  }
+  function hide() {
+    if (current < 0 || !bg) return;
+    const prev = panel(current);
+    prev.style.setProperty('--dx', '0px');
+    prev.classList.remove('active');
+    bg.classList.remove('open', 'ready');
+    ro.disconnect();
+    current = -1;
+  }
+  const scheduleHide = () => { clearTimeout(timer); timer = window.setTimeout(hide, 140); };
+  items.forEach((it, i) => {
+    it.addEventListener('pointerenter', () => show(i));
+    it.addEventListener('focusin', () => show(i));
+  });
+  header?.querySelector('nav')?.addEventListener('pointerleave', scheduleHide);
+  const ctaEl = header?.querySelector('[data-cta]');
+  ctaEl?.addEventListener('pointerenter', scheduleHide);
+  ctaEl?.addEventListener('focusin', hide);
+  header?.addEventListener('pointerleave', scheduleHide);
+  header?.addEventListener('pointerenter', () => clearTimeout(timer));
+  header?.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) scheduleHide(); });
+  desktop.addEventListener('change', hide);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hide();
+    if (e.key !== 'Escape') return;
+    (document.activeElement as HTMLElement | null)?.blur();
+    header?.removeAttribute('data-open');
+    burger?.setAttribute('aria-expanded', 'false');
+  });
+
+  // Header fijo: al salir de la vista se convierte en una barra de vidrio que aparece al hacer scroll hacia arriba
+  // y se oculta al bajar. Arriba del todo vuelve a su lugar original (sobre el hero).
+  if (header) {
+    const wasOverlay = header.classList.contains('overlay');
+    const lightEls = [...header.querySelectorAll<HTMLElement>('.logo, .btn.cta')].filter((e) => e.classList.contains('light'));
+    let lastY = scrollY, stuck = false, shown = false, raf = 0;
+    const setStuck = (on: boolean) => {
+      if (stuck === on) return;
+      stuck = on;
+      header.classList.add('no-trans');
+      header.classList.toggle('stuck', on);
+      if (wasOverlay) header.classList.toggle('overlay', !on);
+      lightEls.forEach((e) => e.classList.toggle('light', !on));
+      if (!on) setShown(false);
+      void header.offsetWidth;
+      header.classList.remove('no-trans');
+    };
+    const setShown = (on: boolean) => {
+      if (shown === on) return;
+      shown = on;
+      header.classList.toggle('shown', on);
+      if (!on) { hide(); header.removeAttribute('data-open'); burger?.setAttribute('aria-expanded', 'false'); }
+    };
+    const update = () => {
+      raf = 0;
+      const y = scrollY, dy = y - lastY;
+      // límite: cuando el header original ya salió por arriba
+      const limit = header.parentElement!.getBoundingClientRect().top + y + header.offsetTop + header.offsetHeight;
+      if (y <= 2) setStuck(false);
+      else if (!stuck && y > limit) setStuck(true);
+      if (stuck && Math.abs(dy) > 4) {
+        if (header.hasAttribute('data-open')) { lastY = y; return; }
+        setShown(dy < 0);
+      }
+      if (Math.abs(dy) > 4 || y <= 2) lastY = y;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+</script>

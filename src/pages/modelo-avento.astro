@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import type { Block } from '../data/pages';
+import Hex from '../components/Hex.astro';
+import Arrow from '../components/Arrow.astro';
+import Photo from '../components/Photo.astro';
+import { img } from '../data/media';
+
+const dims = [
+  ['El Propósito', 'Define cómo transformamos positivamente a las personas que el sistema toca. Es nuestro norte; sin propósito, todo se vuelve transaccional.'],
+  ['La Estrategia', 'Define dónde jugamos y cómo ganamos. Es elegir con claridad y coherencia el rumbo del grupo, no intentar hacer de todo.'],
+  ['La Estructura', 'Define cómo se ordena el poder y las decisiones. Nuestra estructura no existe para mandar, sino para facilitar la ejecución y alinear incentivos.'],
+  ['La Operación', 'Define cómo convertimos la estrategia en resultados reales. Con disciplina, simplicidad y eficiencia sistematizada en todo nivel.'],
+  ['El Talento', 'Define quiénes somos como personas dentro del sistema. Aquí no basta con encajar; buscamos un liderazgo inspirador que eleve el estándar.'],
+  ['La Cultura', 'Define cómo se comporta el sistema, esté quien esté. Es nuestra curiosidad, anticipación estratégica y ejecución responsable.'],
+];
+// Panal: 6 dimensiones alrededor de un centro, con la misma orientación del hexágono del logo.
+const R = 62, r = 58, S3 = Math.sqrt(3);
+const hexPath = (rad: number) => 'M' + Array.from({ length: 6 }, (_, k) => {
+  const a = (-90 + 60 * k) * Math.PI / 180;
+  return `${(rad * Math.cos(a)).toFixed(2)} ${(rad * Math.sin(a)).toFixed(2)}`;
+}).join('L') + 'Z';
+// Caja de una celda (hexágono de punta arriba): ancho r·√3, alto 2r.
+const hexBox = `${(-r * S3 / 2).toFixed(2)} ${-r} ${(r * S3).toFixed(2)} ${2 * r}`;
+const axial: [number, number][] = [[0, -1], [1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0]];
+const cells = [
+  ...axial.map(([q, rr], i) => ({ x: R * S3 * (q + rr / 2), y: R * 1.5 * rr, label: dims[i][0], n: String(i + 1).padStart(2, '0') })),
+  { x: 0, y: 0, label: 'Grupo Avento', n: '' },
+].map((c) => {
+  // Dirección radial unitaria: cada celda entra con un desplazamiento corto desde afuera.
+  const len = Math.hypot(c.x, c.y);
+  return { ...c, ux: len ? +(c.x / len).toFixed(3) : 0, uy: len ? +(c.y / len).toFixed(3) : 0 };
+});
+const extra: Block[] = [
+  { kind: 'quote', image: img.glassTower, alt: 'Fachada de vidrio de un edificio corporativo', text: 'Cada pieza sostiene a las demás. Ninguna existe sola.', by: 'Modelo Avento' },
+  { kind: 'gallery', eyebrow: 'El sistema en acción', title: 'Seis dimensiones,', accent: 'tres unidades de negocio.', images: [[img.weldingSparks, 'Chispas de soldadura', 'UMO'], [img.upholsterySewing, 'Costura de tapicería', 'Thermoliner'], [img.pillows, 'Almohadas de poliuretano', 'Nubo']] },
+];
+const steps = [
+  ['Seis piezas, un solo sistema', 'Desplázate para ver cómo se ensamblan, como las celdas de una colmena.'],
+  ...dims.map(([t, d]) => [t, d]),
+  ['Ninguna pieza existe sola', 'Cada dimensión sostiene a las demás. Unidas forman una estructura más grande, estable y resistente.'],
+];
+---
+<Layout title="Modelo Avento" header="none" description="Las organizaciones que perduran no se improvisan, se diseñan.">
+  <PageHero eyebrow="Sobre Grupo Avento" title="Las organizaciones que perduran no se improvisan," accent="se diseñan." description="Alineamos propósito, decisiones y ejecución para construir un ecosistema empresarial que crece, funciona y perdura en el tiempo. Actuamos con intención, con criterio y con personas que entienden que todo es parte de un sistema." crumbs={[{ title: 'Acerca de Nosotros', href: '/acerca-de-nosotros/' }, { title: 'Modelo Avento' }]} image={img.factoryFloor} alt="Interior de una planta metalmecánica con operarios trabajando" />
+  <section class="container culture-sec">
+    <div class="culture">
+      <strong>Cultura Avento</strong>
+      <ul>{['Curiosidad', 'Anticipación Estratégica', 'Ejecución Responsable', 'Gestión del Detalle', 'Simplicidad Estratégica'].map((c) => <li><Hex class="hx" />{c}</li>)}</ul>
+    </div>
+  </section>
+  <section class="container section foundations">
+    <h2>Nuestros <span class="accent">Fundamentos</span></h2>
+    <div class="found-grid">
+      <article>
+        <Hex class="hex big" />
+        <h3>El Diseño del Sistema</h3>
+        <p>Nos inspiramos en el hexágono: simple, preciso y profundamente inteligente. Es la forma donde la materia encuentra máxima resistencia con el mínimo desperdicio. Distribuimos las cargas y eliminamos las tensiones inútiles para crear una organización con estabilidad natural.</p>
+      </article>
+      <article class="offset">
+        <Hex class="hex big" />
+        <h3>El Equilibrio Operativo</h3>
+        <p>Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes. En nuestro modelo, cada pieza sostiene a las demás y ninguna existe sola. Alineamos propósito, decisiones y ejecución para garantizar que el sistema crezca, funcione y perdure en el tiempo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <h2>Alineamos 6 dimensiones <span class="accent">para asegurar el éxito.</span></h2>
+      <p>Nuestro ecosistema empresarial se fundamenta en seis pilares interconectados. Si una sola de estas dimensiones falla, el sistema no escala o no se sostiene. Cada pieza sostiene a las demás.</p>
+    </div>
+    <div class="honey" data-honey data-cells={JSON.stringify(cells.map(({ x, y, ux, uy }) => [x, y, ux, uy]))}>
+      <div class="stage">
+        <div class="copy" aria-live="polite">
+          <ol class="ticks" aria-hidden="true">
+            {dims.map(([t], i) => <li data-tick={i + 1}><i></i><span>{t}</span></li>)}
+          </ol>
+          <div class="steps">
+            {steps.map(([t, d], i) => (
+              <div class:list={['step', { on: i === 0 }]} data-step={i}>
+                {i > 0 && i < 7 && <span class="ghost">{String(i).padStart(2, '0')}</span>}
+                <span class="count">{i > 0 && i < 7 ? `Dimensión ${i} de 6` : i === 0 ? 'Modelo Avento' : 'El sistema completo'}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="comb" role="img" aria-label="Seis hexágonos que se ensamblan en un panal alrededor de un centro">
+          <svg class="frame" viewBox="-240 -240 480 480" aria-hidden="true">
+            <defs>
+              <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95" /><stop offset=".55" stop-color="#fff" stop-opacity=".25" /><stop offset="1" stop-color="#1f3349" stop-opacity=".35" /></linearGradient>
+              <linearGradient id="gEdgeGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8" /><stop offset=".5" stop-color="#e8b84e" stop-opacity=".55" /><stop offset="1" stop-color="#ffe7a8" stop-opacity=".9" /></linearGradient>
+              <linearGradient id="gBig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6aa8" stop-opacity=".55" /><stop offset=".6" stop-color="#2f6aa8" stop-opacity=".3" /><stop offset="1" stop-color="#b08024" stop-opacity=".5" /></linearGradient>
+              <radialGradient id="gGlow"><stop offset="0" stop-color="#2f6aa8" stop-opacity=".2" /><stop offset="1" stop-color="#2f6aa8" stop-opacity="0" /></radialGradient>
+            </defs>
+            <circle class="glow" r="210" fill="url(#gGlow)" />
+            <path class="big" d={hexPath(198)} pathLength="1" data-big />
+            {cells.map((c) => <path class="slot" d={hexPath(r)} transform={`translate(${c.x} ${c.y})`} />)}
+            {cells.slice(0, 6).map((c, i) => <path class="link" data-link={i} d={`M${(c.x * .6).toFixed(1)} ${(c.y * .6).toFixed(1)} L${(c.x * .4).toFixed(1)} ${(c.y * .4).toFixed(1)}`} pathLength="1" />)}
+          </svg>
+          <div class="cells">
+            {cells.map((c, i) => (
+              <div class:list={['cell', { core: i === 6 }]} data-cell={i} style={`--tx:${c.x.toFixed(2)};--ty:${c.y.toFixed(2)}`}>
+                <div class="lift">
+                  <div class="glass">
+                    <svg class="edge" viewBox={hexBox} aria-hidden="true">
+                      <path class="rim" d={hexPath(r - 1)} />
+                      <path class="run" d={hexPath(r - 1)} pathLength="1" />
+                      {i === 6 && <path class="inner" d={hexPath(r - 9)} />}
+                    </svg>
+                    {i === 6 && <svg class="mark" viewBox="-12 -12 24 14" aria-hidden="true"><path d="M-9 -9 0 -3.75 9 -9M0 -3.75V1" /></svg>}
+                    {c.n && <span class="num">{c.n}</span>}
+                    <span class="name">{c.label}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dims">
+      {dims.map(([t, d]) => (
+        <article class="card" tabindex="0">
+          <div class="dim-top"><Hex /><Arrow /></div>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <h2>Ninguna pieza existe sola. <span class="accent">Todo es un sistema.</span></h2>
+      <div>
+        <p style="font-size:.85rem">Si una de estas dimensiones falla, el sistema no escala o no se sostiene. Puedes tener una buena estrategia, pero sin operación no hay resultados. Puedes tener talento, pero sin cultura se diluye. Puedes tener estructura, pero sin propósito se vuelve fría</p>
+        <a class="btn" href="/nuestras-uen/">Explora nuestras UEN <Arrow /></a>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="tall"><Photo image={img.glassTower} alt="Fachada de vidrio de un edificio corporativo al atardecer" /></div>
+      <figure>
+        <div class="short"><Photo image={img.assemblyRail} alt="Sistema de rieles y ruedas en una línea de ensamble" /></div>
+        <figcaption>Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes</figcaption>
+      </figure>
+    </div>
+  </section>
+  <Blocks blocks={extra} />
+</Layout>
+<style>
+  .culture-sec { position: relative; z-index: 2; margin-top: 1rem; }
+  .culture { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem 1.5rem; border-radius: 20px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .culture strong { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+  .culture ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .culture li { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 500; color: var(--navy); }
+  .culture :global(.hx) { width: 15px; height: 15px; color: var(--accent); }
+  .found-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+  .found-grid article { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .found-grid article :global(.hex) { color: var(--accent); }
+  .found-grid h3 { margin: 1rem 0 .75rem; }
+  .found-grid p { font-size: .82rem; line-height: 1.7; color: var(--muted); }
+  .offset { margin-top: 2.5rem; }
+  :global(.hex.big) { width: 44px; height: 44px; }
+  .dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+  .dim-top { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+  .dim-top :global(svg:last-child) { width: 28px; }
+  .card h3 { margin-bottom: .5rem; }
+  .duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; margin-top: 3rem; align-items: start; }
+  .tall, .short { --bz: 6px; padding: var(--bz); display: flex; border-radius: calc(var(--radius) + var(--bz)); background: linear-gradient(160deg, rgba(255,255,255,.66), rgba(255,255,255,.3)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 26px 50px -30px rgba(31,51,73,.45); }
+  .tall { min-height: 380px; }
+  figure { margin: 0; display: grid; gap: .75rem; font-size: .85rem; }
+  .short { min-height: 240px; }
+  /* Panal ligado al scroll: solo se activa con JS y sin reducción de movimiento. */
+  .honey { display: none; }
+  :global(.honey-on) .honey { display: block; height: 720vh; margin-top: 1.5rem; }
+  :global(.honey-on) .dims { display: none; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; }
+  .copy { display: grid; align-content: center; gap: 2rem; max-width: 460px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; align-items: center; }
+  .ticks li { display: flex; align-items: center; gap: .5rem; }
+  .ticks i { display: block; width: 12px; height: 13px; background: rgba(31,51,73,.14); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .ticks span { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: max-width .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+  .ticks li.done i { background: rgba(47,106,168,.55); }
+  .ticks li.now i { background: #b08024; transform: scale(1.45); }
+  .ticks li.now span { max-width: 140px; opacity: 1; margin-left: .25rem; }
+  .steps { display: grid; position: relative; isolation: isolate; padding-top: 3.5rem; }
+  .step { grid-area: 1 / 1; position: relative; pointer-events: none; }
+  .step > * { opacity: 0; transform: translateY(34px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .step > :nth-child(2) { transition-delay: .06s; } .step > :nth-child(3) { transition-delay: .12s; } .step > :nth-child(4) { transition-delay: .18s; }
+  .step.past > * { transform: translateY(-34px); transition-delay: 0s; transition-duration: .45s, .6s; }
+  .step.on { pointer-events: auto; }
+  .step.on > * { opacity: 1; transform: none; }
+  .ghost { position: absolute; right: 0; top: -.25rem; font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 700; line-height: .9; color: transparent; -webkit-text-stroke: 1.5px rgba(47,106,168,.28); letter-spacing: -.04em; z-index: -1; }
+  .step.on .ghost { opacity: 1; }
+  .count { display: inline-block; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; padding: .3rem .7rem; border: 1px solid rgba(176,128,36,.45); border-radius: 999px; }
+  .step h3 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; margin: 1rem 0 1rem; }
+  .step p { font-size: 1rem; line-height: 1.7; color: #2f2f2f; }
+  /* ---------- Panal de vidrio ---------- */
+  .comb { position: relative; width: 100%; max-height: 86svh; aspect-ratio: 1; justify-self: center; container-type: inline-size; }
+  .comb > * { --u: calc(100cqw / 480); } /* 1 unidad del panal (viewBox de 480) en px */
+  .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* Mismo lenguaje que los hexágonos de la Home: vidrio claro, línea fina, azul al activarse, oro como acento. */
+  .slot { fill: none; stroke: rgba(31,51,73,.12); stroke-width: 1; stroke-dasharray: 4 6; stroke-linejoin: round; }
+  .big { fill: none; stroke: url(#gBig); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .glow { opacity: calc(.55 + .45 * var(--p, 0)); }
+  .link { fill: none; stroke: rgba(176,128,36,.85); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: .3 .2; opacity: 0; transition: opacity .6s ease; }
+  .link.on { opacity: 1; }
+  .cells { position: absolute; inset: 0; pointer-events: none; }
+  /* Posición y escala de entrada las maneja el scroll (--tx, --ty, --sc, --o). */
+  .cell { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 100.46); height: calc(var(--u) * 116); pointer-events: auto;
+    transform: translate(-50%, -50%) translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u))) scale(var(--sc, 1)); }
+  .lift { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* La opacidad va en el propio elemento con backdrop-filter: en un ancestro lo rompería. */
+  .glass { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: calc(var(--u) * 3);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,.26));
+    -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
+    color: rgba(18,18,18,.6); opacity: var(--o, 1); transition: background .6s ease, color .5s ease; }
+  .glass::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%); transform: translateX(-75%); transition: transform 1s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .rim { fill: none; stroke: rgba(31,51,73,.2); stroke-width: 1.2; stroke-linejoin: round; transition: stroke .6s ease; }
+  .run { fill: none; stroke: #2f6aa8; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: .1 .9; opacity: 0; transition: opacity .6s ease; }
+  .inner { fill: none; stroke: rgba(176,128,36,.45); stroke-width: 1; stroke-linejoin: round; }
+  .mark { position: relative; z-index: 1; width: calc(var(--u) * 20); fill: none; stroke: rgba(176,128,36,.85); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .num, .name { position: relative; z-index: 1; }
+  .num { font-size: calc(var(--u) * 9); letter-spacing: .14em; font-weight: 600; color: var(--muted); transition: color .5s ease; }
+  .name { font-size: calc(var(--u) * 12); font-weight: 500; line-height: 1.15; padding-inline: calc(var(--u) * 8); }
+  /* Ya recorrida: tinte azul muy leve */
+  .cell.done .glass { background: linear-gradient(160deg, rgba(240,245,251,.6), rgba(219,230,243,.4)); color: rgba(31,51,73,.75); }
+  .cell.done .rim { stroke: rgba(47,106,168,.3); }
+  /* Activa */
+  .cell.act .lift { transform: scale(1.045); }
+  .cell.act .glass { background: linear-gradient(150deg, rgba(255,255,255,.95), rgba(219,230,243,.85)); color: var(--navy); }
+  .cell.act .rim { stroke: rgba(47,106,168,.55); }
+  .cell.act .run { opacity: .9; }
+  .cell.act .num { color: var(--gold-text); }
+  /* Centro: visible desde el inicio, con filo dorado y el símbolo del logo */
+  .cell.core .glass { background: linear-gradient(150deg, rgba(255,255,255,.85), rgba(240,244,249,.6)); color: var(--navy); gap: calc(var(--u) * 4); }
+  .cell.core .name { font-size: calc(var(--u) * 10); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; max-width: calc(var(--u) * 70); }
+  .cell.core .run { stroke: #b08024; }
+  @media (prefers-reduced-motion: no-preference) {
+    .run { animation: hc-run 5.5s linear infinite; }
+    .link { animation: hc-flow 1.8s linear infinite; }
+    .glow { animation: hc-breathe 6s ease-in-out infinite; }
+  }
+  @keyframes hc-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes hc-flow { from { stroke-dashoffset: .5; } to { stroke-dashoffset: 0; } }
+  @keyframes hc-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+  @media (hover: hover) {
+    .cell:hover .lift { transform: translateY(calc(var(--u) * -3)) scale(1.045); }
+    .cell:hover .glass::after { transform: translateX(75%); }
+    .cell:hover .rim { stroke: rgba(47,106,168,.55); }
+  }
+  @media (max-width: 800px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 1rem; }
+    .comb { order: -1; width: min(100%, 44svh); }
+    .copy { max-width: none; min-height: 15rem; align-content: start; gap: 1.25rem; }
+    .ticks span { display: none; }
+    .ghost { font-size: 4.5rem; }
+    .step h3 { font-size: 1.7rem; }
+    .step p { font-size: .9rem; }
+  }
+  @media (max-width: 800px) { .found-grid, .dims, .duo { grid-template-columns: 1fr; } .offset { margin-top: 0; } }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-honey]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('honey-on');
+    const geo: number[][] = JSON.parse(root.dataset.cells!);
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const ticks = [...root.querySelectorAll<HTMLElement>('[data-tick]')];
+    const big = root.querySelector<SVGPathElement>('[data-big]')!;
+    const links = [...root.querySelectorAll<SVGPathElement>('[data-link]')];
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const outQuint = (t: number) => 1 - Math.pow(1 - t, 5);
+    const DIST = 34; // desplazamiento de entrada (unidades del viewBox), corto y sin giro
+    const SEG = 1 / 8; // intro + 6 dimensiones + sistema completo
+    let target = 0, cur = 0, last = 0, running = false, lastStep = -1;
+    function draw(p: number) {
+      cells.forEach((g, i) => {
+        const [x, y, ux, uy] = geo[i];
+        // Cada celda empieza a entrar al inicio de su tramo y termina antes de que su texto se active;
+        // la primera arranca con el primer scroll. El centro entra al cerrar el sistema.
+        // El centro (Grupo Avento) está visible desde el inicio.
+        const e = i < 6 ? outQuint(clamp((p - (i + 0.2) * SEG) / (SEG * 0.7))) : 1;
+        const k = 1 - e;
+        g.style.setProperty('--tx', (x + ux * DIST * k).toFixed(2));
+        g.style.setProperty('--ty', (y + uy * DIST * k).toFixed(2));
+        g.style.setProperty('--sc', (0.9 + 0.1 * e).toFixed(3));
+        g.style.setProperty('--o', e.toFixed(3));
+        g.style.pointerEvents = e > 0.9 ? '' : 'none';
+      });
+      root.style.setProperty('--p', p.toFixed(3));
+      big.style.strokeDashoffset = String(1 - inOut(clamp((p - 7 * SEG - SEG * 0.3) / (SEG * 0.65))));
+      const step = Math.min(7, Math.floor(p * 8 + 0.0001));
+      if (step !== lastStep) {
+        lastStep = step;
+        steps.forEach((el, i) => { el.classList.toggle('on', i === step); el.classList.toggle('past', i < step); });
+        ticks.forEach((el) => { const n = +el.dataset.tick!; el.classList.toggle('now', n === step); el.classList.toggle('done', n < step || step === 7); });
+        links.forEach((l, i) => l.classList.toggle('on', step === 7 || i === step - 1));
+        cells.forEach((g, i) => {
+          g.classList.toggle('act', step === 7 || i === step - 1);
+          g.classList.toggle('done', i < step - 1 && step < 7);
+        });
+      }
+    }
+    // Inercia: el progreso mostrado persigue al del scroll, así el movimiento no se siente a saltos.
+    function frame(t: number) {
+      const dt = Math.min(64, t - last || 16);
+      last = t;
+      cur += (target - cur) * (1 - Math.exp(-dt / 140));
+      if (Math.abs(target - cur) < 0.0002) cur = target;
+      draw(cur);
+      if (cur !== target) requestAnimationFrame(frame); else running = false;
+    }
+    function onScroll() {
+      const rect = root!.getBoundingClientRect();
+      target = clamp(-rect.top / (rect.height - innerHeight));
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    const rect0 = root.getBoundingClientRect();
+    cur = target = clamp(-rect0.top / (rect0.height - innerHeight));
+    draw(cur);
+  }
+</script>

@@ -1,0 +1,81 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import HexEdge from './HexEdge.astro';
+import { footerLinks, email, city } from '../data/site';
+import { uens } from '../data/uen';
+const link = (href: string) => footerLinks.find((l) => l.href === href)!;
+const groups = [
+  { title: 'Grupo', links: ['/', '/modelo-avento/', '/cultura-y-talento/', '/talento-y-alianzas/'].map(link) },
+  { title: 'Unidades de negocio', links: [link('/nuestras-uen/'), ...uens.map((u) => ({ title: u.short, href: `/nuestras-uen/${u.slug}/` }))] },
+  { title: 'Gobierno', links: ['/gobierno-corporativo/', '/centro-de-cumplimiento/', '/centro-de-cumplimiento/documentacion-legal/'].map(link) },
+];
+const year = new Date().getFullYear();
+---
+<footer>
+  <HexEdge side="right" size={560} top="42%" tone="light" />
+  <div class="container bleed inner">
+    <div class="head">
+      <div class="brand">
+        <Logo light />
+        <p class="blurb">Diseñamos organizaciones que crecen, funcionan y perduran en el tiempo, alineando propósito, decisiones y ejecución.</p>
+      </div>
+      <div class="reach">
+        <span class="label">Contacto</span>
+        <a class="mail" href={`mailto:${email}`}>{email}</a>
+        <p class="city">{city}</p>
+        <a class="btn light" href="/contacto/">Contáctanos <Arrow /></a>
+      </div>
+    </div>
+    <nav class="cols" aria-label="Pie de página">
+      {groups.map((g) => (
+        <div>
+          <span class="label">{g.title}</span>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+    <div class="base">
+      <p>© {year} Grupo Avento. Todos los derechos reservados.</p>
+      <a class="top" href="#top">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+<style>
+  /* Fondo en el azul primario, con luces suaves azul y dorada en lugar de un color plano. */
+  footer { position: relative; isolation: isolate; overflow: hidden; color: rgba(255,255,255,.92); margin-top: clamp(3rem, 7vw, 6rem); padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem; border-radius: 28px 28px 0 0; font-size: .8rem;
+    background:
+      radial-gradient(620px 420px at 8% 0%, rgba(74,134,200,.35), transparent 70%),
+      radial-gradient(520px 380px at 96% 100%, rgba(201,150,47,.16), transparent 70%),
+      linear-gradient(160deg, #26405c 0%, #1f3349 45%, #172738 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+  /* Filo de luz superior */
+  footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45) 30%, rgba(240,197,102,.5) 70%, transparent); }
+  .inner { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem; align-items: start; }
+  .brand { display: grid; gap: 1.25rem; justify-items: start; }
+  .brand :global(.logo-hex) { width: 42px; height: 42px; }
+  .blurb { max-width: 440px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; font-weight: 400; color: rgba(255,255,255,.88); letter-spacing: -.005em; }
+  /* Tarjeta de contacto en vidrio oscuro */
+  .reach { width: 100%; max-width: 420px; justify-self: end; display: grid; gap: .35rem; justify-items: start; padding: 1.5rem 1.6rem; border-radius: 20px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 40px -26px rgba(0,0,0,.6); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  .mail { font-size: 1rem; font-weight: 500; color: #fff; }
+  .city { color: rgba(255,255,255,.6); }
+  .reach .btn { margin-top: 1rem; }
+  .label { display: block; margin-bottom: .9rem; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e3b75a; }
+  .reach .label { margin-bottom: .4rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid rgba(255,255,255,.12); }
+  .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+  /* Subrayado que se dibuja al pasar el cursor */
+  .cols a, .mail, .top { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1), color .2s; padding-bottom: 1px; }
+  .cols a { color: rgba(255,255,255,.78); }
+  .cols a:hover, .cols a:focus-visible, .mail:hover, .top:hover { color: #fff; background-size: 100% 1px; }
+  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .72rem; color: rgba(255,255,255,.55); }
+  .top { color: rgba(255,255,255,.75); }
+  footer :global(:focus-visible) { outline-color: #e3b75a; }
+  @media (max-width: 800px) {
+    .head { grid-template-columns: 1fr; }
+    .reach { justify-self: stretch; max-width: none; }
+    .cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+</style>

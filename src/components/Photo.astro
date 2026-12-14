@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { Video } from '../data/media';
+interface Props {
+  image?: ImageMetadata;
+  video?: Video;
+  alt?: string;
+  shade?: boolean;
+  eager?: boolean;
+  sizes?: string;
+  radius?: boolean;
+}
+const { image, video, alt = '', shade = false, eager = false, sizes = '(min-width: 1000px) 50vw, 100vw', radius = true } = Astro.props;
+---
+<div class:list={['media', { radius }]}>
+  {video ? (
+    <video poster={video.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-bg-video data-src={video.src}></video>
+  ) : image ? (
+    <Image src={image} alt={alt} sizes={sizes} widths={[640, 1000, 1600, 2000]} loading={eager ? 'eager' : 'lazy'} />
+  ) : null}
+  {shade && <span class="shade" aria-hidden="true"></span>}
+  <div class="slot"><slot /></div>
+</div>
+<style>
+  .media { position: relative; width: 100%; height: 100%; min-height: inherit; overflow: hidden; background: #2b394b; isolation: isolate; contain: layout paint; }
+  .media.radius { border-radius: var(--radius); }
+  .media :global(img), video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,26,.35) 0%, rgba(10,16,26,.1) 35%, rgba(10,16,26,.75) 100%); }
+  .slot { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1rem; pointer-events: none; }
+  .slot:empty { display: none; }
+  .slot > :global(*) { pointer-events: auto; }
+</style>
+<script>
+  // Los videos solo se descargan cuando se acercan a la pantalla y solo se reproducen mientras se ven.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-bg-video]');
+  if (!reduce && videos.length) {
+    const near = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const v = e.target as HTMLVideoElement;
+        if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+        near.unobserve(v);
+      }
+    }, { rootMargin: '600px 0px' });
+    const visible = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && v.src) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.05 });
+    videos.forEach((v) => {
+      near.observe(v);
+      visible.observe(v);
+      // si el video se carga después de entrar en pantalla, arrancarlo
+      v.addEventListener('loadeddata', () => {
+        const r = v.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
+      });
+    });
+  }
+</script>

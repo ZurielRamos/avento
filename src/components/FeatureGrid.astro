@@ -1,0 +1,22 @@
+---
+import Hex from './Hex.astro';
+const { items } = Astro.props as { items: [string, string][]; white?: boolean };
+---
+<div class="items">
+  {items.map(([t, d]) => (
+    <article class="item">
+      <Hex />
+      <div><h3>{t}</h3><p>{d}</p></div>
+    </article>
+  ))}
+</div>
+<style>
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .item { background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-radius: 16px; padding: 1.1rem; display: flex; gap: .9rem; align-items: flex-start; transition: border-color .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .item:hover { border-color: rgba(47,106,168,.3); transform: translateY(-2px); }
+  .item :global(.hex) { flex: none; width: 30px; height: 30px; color: var(--accent); }
+  .item :global(.hex path:last-child) { color: var(--gold-text); }
+  h3 { font-size: .88rem; font-weight: 600; margin-bottom: .35rem; }
+  p { font-size: .74rem; line-height: 1.6; color: var(--muted); }
+  @media (max-width: 800px) { .items { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Hex from './Hex.astro';
+---
+<div class="hexline" data-progress data-range="0.95,0.6" aria-hidden="true">
+  <i class="l"></i><Hex class="hexmark" /><i class="r"></i>
+</div>
+<style>
+  .hexline { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: clamp(.5rem, 2vw, 1.5rem); }
+  i { flex: 1; max-width: 420px; height: 1px; background: linear-gradient(90deg, transparent, rgba(47,106,168,.55)); transform: scaleX(var(--p, 1)); transform-origin: right; }
+  i.r { background: linear-gradient(270deg, transparent, rgba(47,106,168,.55)); transform-origin: left; }
+  .hexline :global(.hexmark) { width: 34px; height: 34px; color: var(--gold-text); opacity: calc(.3 + var(--p, 1) * .7); }
+  .hexline :global(.hexmark path) { stroke-dasharray: 110; stroke-dashoffset: calc(110px * (1 - var(--p, 1))); }
+</style>
