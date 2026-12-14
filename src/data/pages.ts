@@ -29,7 +29,7 @@ export const pages: Record<string, PageContent> = {
   '/acerca-de-nosotros/historia/': {
     hero: { image: img.factoryFloor, alt: 'Interior de una planta metalmecánica' },
     blocks: [
-      { kind: 'split', eyebrow: 'Nuestro origen', title: 'Conocemos la industria', accent: 'desde adentro.', text: 'Nacimos en la planta, resolviendo problemas reales de manufactura. Esa experiencia directa sigue siendo la base de cómo decidimos y ejecutamos hoy.', image: img.metalGrinding, alt: 'Operarios trabajando piezas metalmecánicas' },
+      { kind: 'split', eyebrow: 'Nuestro origen', title: 'Conocemos la industria', accent: 'desde adentro.', text: 'Nacimos en la planta, resolviendo problemas reales de manufactura. Esa experiencia directa sigue siendo la base de cómo decidimos y ejecutamos hoy.', image: img.welder, alt: 'Soldador trabajando en una planta metalmecánica' },
       { kind: 'steps', eyebrow: 'Recorrido', title: 'Cómo llegamos', accent: 'hasta aquí.', items: [['Etapa 01', 'Los inicios', 'Un taller metalmecánico enfocado en piezas a la medida para clientes industriales.'], ['Etapa 02', 'Especialización', 'Procesos clave de soldadura, doblado de tubería y troquelado con estándar OEM.'], ['Etapa 03', 'Diversificación', 'Llegan el poliuretano y los asientos para vehículos livianos.'], ['Etapa 04', 'Grupo Avento', 'Tres unidades de negocio bajo un mismo modelo estratégico.']] },
       { kind: 'quote', image: img.welder, alt: 'Soldador trabajando en una planta', text: 'Las organizaciones que perduran no se improvisan, se diseñan.', by: 'Modelo Avento' },
     ],
@@ -38,7 +38,7 @@ export const pages: Record<string, PageContent> = {
     hero: { image: img.orangeLine, alt: 'Línea de producción con estructuras metálicas' },
     blocks: [
       { kind: 'steps', eyebrow: 'Línea de tiempo', title: 'Momentos que marcan', accent: 'nuestro crecimiento.', text: 'Cada hito refleja una decisión tomada a tiempo y ejecutada con disciplina.', items: [['Hito 01', 'Primera certificación de calidad', 'Procesos documentados y auditados bajo estándares internacionales.'], ['Hito 02', 'Primer cliente OEM', 'Ingreso a la cadena de suministro de un fabricante de equipo original.'], ['Hito 03', 'Nace Thermoliner Seats', 'Innovación en poliuretano para motocicletas, UTVs y ATVs.'], ['Hito 04', 'Lanzamiento de NUBO', 'Llegada al mercado de bienestar y descanso con modelo B2B2C.'], ['Hito 05', 'OTIF superior al 98 %', 'Entregas completas y a tiempo como estándar del grupo.']] },
-      { kind: 'gallery', eyebrow: 'Galería', title: 'Nuestra evolución', accent: 'en imágenes.', images: [[img.assemblyRail, 'Línea de ensamble', 'Ensamble'], [img.seatProduction, 'Producción de asientos', 'Asientos'], [img.pillows, 'Almohadas de poliuretano', 'Bienestar']] },
+      { kind: 'gallery', eyebrow: 'Galería', title: 'Nuestra evolución', accent: 'en imágenes.', images: [[img.assemblyRail, 'Línea de ensamble', 'Ensamble'], [img.upholsterySewing, 'Costura de tapicería para asientos', 'Asientos'], [img.pillows, 'Almohadas de poliuretano', 'Bienestar']] },
     ],
   },
   '/acerca-de-nosotros/mapa-ubicacion/': {
@@ -79,17 +79,17 @@ export const pages: Record<string, PageContent> = {
   },
   // ——— UEN ———
   '/nuestras-uen/umo/': {
-    hero: { image: img.metalGrinding, alt: 'Operarios trabajando piezas metalmecánicas en planta' },
+    hero: { image: img.welder, alt: 'Soldador trabajando en una planta metalmecánica' },
     blocks: [
-      { kind: 'split', eyebrow: 'Capacidades', title: 'Metalmecánica', accent: 'con estándar OEM.', text: 'Producimos piezas metalmecánicas para fabricantes de equipo original, con procesos controlados y entregas a tiempo.', points: ['Soldadura MIG / TIG', 'Doblado de tubería', 'Troquelado', 'Pintura electrostática'], image: img.welder, alt: 'Soldador en planta', reverse: true },
-      { kind: 'gallery', eyebrow: 'Planta', title: 'Así trabajamos', accent: 'en UMO.', images: [[img.weldingSparks, 'Chispas de soldadura', 'Soldadura'], [img.orangeLine, 'Línea de producción', 'Producción'], [img.factoryFloor, 'Planta metalmecánica', 'Planta']] },
+      { kind: 'split', eyebrow: 'Capacidades', title: 'Metalmecánica', accent: 'con estándar OEM.', text: 'Producimos piezas metalmecánicas para fabricantes de equipo original, con procesos controlados y entregas a tiempo.', points: ['Soldadura MIG / TIG', 'Doblado de tubería', 'Troquelado', 'Pintura electrostática'], image: img.orangeLine, alt: 'Operario soldando en una estructura metálica', reverse: true },
+      { kind: 'gallery', eyebrow: 'Planta', title: 'Así trabajamos', accent: 'en UMO.', images: [[img.factoryFloor, 'Planta metalmecánica', 'Planta'], [img.assemblyRail, 'Línea de ensamble', 'Ensamble'], [img.medellin, 'Vista de Medellín, Colombia', 'Medellín']] },
     ],
   },
   '/nuestras-uen/seki-thermoliner/': {
     hero: { image: img.upholsterySewing, alt: 'Costura de tapicería para asientos' },
     blocks: [
-      { kind: 'split', eyebrow: 'Capacidades', title: 'Asientos en poliuretano', accent: 'para vehículos livianos.', text: 'Diseñamos y fabricamos asientos para motocicletas, UTVs y ATVs, con moldes de bajo costo y un time to market de dos meses.', points: ['Espumado de poliuretano', 'Tapicería y costura', 'Moldes de bajo costo', 'Corridas cortas'], image: img.seatProduction, alt: 'Producción de asientos', reverse: true },
-      { kind: 'gallery', eyebrow: 'Producto', title: 'Del diseño', accent: 'al asiento.', images: [[img.upholsterySewing, 'Costura de tapicería', 'Tapicería'], [img.seatProduction, 'Línea de asientos', 'Ensamble'], [img.assemblyRail, 'Línea de ensamble', 'Logística']] },
+      { kind: 'split', eyebrow: 'Capacidades', title: 'Asientos en poliuretano', accent: 'para vehículos livianos.', text: 'Diseñamos y fabricamos asientos para motocicletas, UTVs y ATVs, con moldes de bajo costo y un time to market de dos meses.', points: ['Espumado de poliuretano', 'Tapicería y costura', 'Moldes de bajo costo', 'Corridas cortas'], image: img.assemblyRail, alt: 'Sistema de rieles en una línea de ensamble', reverse: true },
+      { kind: 'gallery', eyebrow: 'Producto', title: 'Del diseño', accent: 'al asiento.', images: [[img.upholsterySewing, 'Costura de tapicería', 'Tapicería'], [img.orangeLine, 'Operario en estructura metálica', 'Estructuras'], [img.factoryFloor, 'Planta de producción', 'Planta']] },
     ],
   },
   '/nuestras-uen/nubo/': {
@@ -101,16 +101,16 @@ export const pages: Record<string, PageContent> = {
   },
   // ——— Talento y Alianzas ———
   '/talento-y-alianzas/': {
-    hero: { image: img.seatProduction, alt: 'Operaria en una línea de producción de asientos' },
+    hero: { image: img.factoryFloor, alt: 'Operarios trabajando en una planta de producción' },
     blocks: [
       { kind: 'split', eyebrow: 'Personas y proveedores', title: 'Un ecosistema que eleva', accent: 'el estándar.', text: 'Buscamos personas con liderazgo inspirador y aliados que compartan nuestra disciplina operativa.', image: img.businessmen, alt: 'Ejecutivos conversando', cta: contact },
     ],
   },
   '/talento-y-alianzas/trabaja-con-nosotros/': {
-    hero: { image: img.seatProduction, alt: 'Línea de producción de asientos con operaria' },
+    hero: { image: img.upholsterySewing, alt: 'Operario de tapicería trabajando en su estación' },
     blocks: [
       { kind: 'cards', eyebrow: 'Por qué Avento', title: 'Crece en un ecosistema', accent: 'que valora la ejecución.', items: [['Aprendizaje real', 'Trabajas en la planta y con clientes desde el primer día.'], ['Autonomía', 'Decisiones con dueños claros y espacio para proponer.'], ['Desarrollo', 'Planes de formación y crecimiento por competencias.']] },
-      { kind: 'split', eyebrow: 'Vacantes', title: 'Postúlate', accent: 'a nuestras vacantes.', text: 'Envíanos tu hoja de vida y cuéntanos en qué área quieres aportar. Proceso temporal de maquetación.', points: ['Producción y calidad', 'Ingeniería y diseño', 'Administración y finanzas'], image: img.upholsterySewing, alt: 'Operaria de tapicería', cta: contact },
+      { kind: 'split', eyebrow: 'Vacantes', title: 'Postúlate', accent: 'a nuestras vacantes.', text: 'Envíanos tu hoja de vida y cuéntanos en qué área quieres aportar. Proceso temporal de maquetación.', points: ['Producción y calidad', 'Ingeniería y diseño', 'Administración y finanzas'], image: img.welder, alt: 'Soldador trabajando en planta', cta: contact },
     ],
   },
   '/talento-y-alianzas/quieres-ser-proveedor/': {
