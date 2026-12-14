@@ -5,6 +5,8 @@ import Header from './Header.astro';
 import Photo from './Photo.astro';
 import HexEdge from './HexEdge.astro';
 import type { Video } from '../data/media';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Crumb { title: string; href?: string }
 interface Props {
   eyebrow?: string;
@@ -17,6 +19,8 @@ interface Props {
   video?: Video;
 }
 const { eyebrow, title, accent, description, crumbs = [], image, alt = '', video } = Astro.props;
+const { locale, to } = useLocale(Astro.url);
+const L = ui[locale];
 ---
 <section class="container bleed phero" data-progress data-range="0,-0.6">
   <div class="bg">
@@ -26,8 +30,8 @@ const { eyebrow, title, accent, description, crumbs = [], image, alt = '', video
   <Header variant="overlay" />
   <div class="copy">
     {crumbs.length > 0 && (
-      <nav class="crumbs" aria-label="Ruta">
-        <a href="/">Inicio</a>
+      <nav class="crumbs" aria-label={L.breadcrumb}>
+        <a href={to('home')}>{L.home}</a>
         {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.title}</a> : <span aria-current="page">{c.title}</span>}</>))}
       </nav>
     )}

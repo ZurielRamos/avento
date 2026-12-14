@@ -8,14 +8,113 @@ import Arrow from '../components/Arrow.astro';
 import Photo from '../components/Photo.astro';
 import { img } from '../data/media';
 
-const dims = [
-  ['El Propósito', 'Define cómo transformamos positivamente a las personas que el sistema toca. Es nuestro norte; sin propósito, todo se vuelve transaccional.'],
-  ['La Estrategia', 'Define dónde jugamos y cómo ganamos. Es elegir con claridad y coherencia el rumbo del grupo, no intentar hacer de todo.'],
-  ['La Estructura', 'Define cómo se ordena el poder y las decisiones. Nuestra estructura no existe para mandar, sino para facilitar la ejecución y alinear incentivos.'],
-  ['La Operación', 'Define cómo convertimos la estrategia en resultados reales. Con disciplina, simplicidad y eficiencia sistematizada en todo nivel.'],
-  ['El Talento', 'Define quiénes somos como personas dentro del sistema. Aquí no basta con encajar; buscamos un liderazgo inspirador que eleve el estándar.'],
-  ['La Cultura', 'Define cómo se comporta el sistema, esté quien esté. Es nuestra curiosidad, anticipación estratégica y ejecución responsable.'],
-];
+import { navFor } from '../data/site';
+import { useLocale } from '../i18n';
+const { locale, to, t } = useLocale(Astro.url);
+const about = navFor(locale).find((s) => s.id === 'about')!;
+const self = about.items.find((i) => i.id === 'model')!;
+const C = t({
+  es: {
+    description: 'Las organizaciones que perduran no se improvisan, se diseñan.',
+    eyebrow: 'Sobre Grupo Avento', title: 'Las organizaciones que perduran no se improvisan,', accent: 'se diseñan.',
+    lead: 'Alineamos propósito, decisiones y ejecución para construir un ecosistema empresarial que crece, funciona y perdura en el tiempo. Actuamos con intención, con criterio y con personas que entienden que todo es parte de un sistema.',
+    heroAlt: 'Interior de una planta metalmecánica con operarios trabajando',
+    culture: 'Cultura Avento', traits: ['Curiosidad', 'Anticipación Estratégica', 'Ejecución Responsable', 'Gestión del Detalle', 'Simplicidad Estratégica'],
+    found: ['Nuestros', 'Fundamentos'],
+    f1: ['El Diseño del Sistema', 'Nos inspiramos en el hexágono: simple, preciso y profundamente inteligente. Es la forma donde la materia encuentra máxima resistencia con el mínimo desperdicio. Distribuimos las cargas y eliminamos las tensiones inútiles para crear una organización con estabilidad natural.'],
+    f2: ['El Equilibrio Operativo', 'Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes. En nuestro modelo, cada pieza sostiene a las demás y ninguna existe sola. Alineamos propósito, decisiones y ejecución para garantizar que el sistema crezca, funcione y perdure en el tiempo.'],
+    six: ['Alineamos 6 dimensiones', 'para asegurar el éxito.'],
+    sixText: 'Nuestro ecosistema empresarial se fundamenta en seis pilares interconectados. Si una sola de estas dimensiones falla, el sistema no escala o no se sostiene. Cada pieza sostiene a las demás.',
+    dims: [
+      ['El Propósito', 'Define cómo transformamos positivamente a las personas que el sistema toca. Es nuestro norte; sin propósito, todo se vuelve transaccional.'],
+      ['La Estrategia', 'Define dónde jugamos y cómo ganamos. Es elegir con claridad y coherencia el rumbo del grupo, no intentar hacer de todo.'],
+      ['La Estructura', 'Define cómo se ordena el poder y las decisiones. Nuestra estructura no existe para mandar, sino para facilitar la ejecución y alinear incentivos.'],
+      ['La Operación', 'Define cómo convertimos la estrategia en resultados reales. Con disciplina, simplicidad y eficiencia sistematizada en todo nivel.'],
+      ['El Talento', 'Define quiénes somos como personas dentro del sistema. Aquí no basta con encajar; buscamos un liderazgo inspirador que eleve el estándar.'],
+      ['La Cultura', 'Define cómo se comporta el sistema, esté quien esté. Es nuestra curiosidad, anticipación estratégica y ejecución responsable.'],
+    ],
+    first: ['Seis piezas, un solo sistema', 'Desplázate para ver cómo se ensamblan, como las celdas de una colmena.'],
+    last: ['Ninguna pieza existe sola', 'Cada dimensión sostiene a las demás. Unidas forman una estructura más grande, estable y resistente.'],
+    count: (i: number) => `Dimensión ${i} de 6`, countFirst: 'Modelo Avento', countLast: 'El sistema completo',
+    combLabel: 'Seis hexágonos que se ensamblan en un panal alrededor de un centro',
+    sys: ['Ninguna pieza existe sola.', 'Todo es un sistema.'],
+    sysText: 'Si una de estas dimensiones falla, el sistema no escala o no se sostiene. Puedes tener una buena estrategia, pero sin operación no hay resultados. Puedes tener talento, pero sin cultura se diluye. Puedes tener estructura, pero sin propósito se vuelve fría.',
+    explore: 'Explora nuestras UEN',
+    tallAlt: 'Fachada de vidrio de un edificio corporativo al atardecer', shortAlt: 'Sistema de rieles y ruedas en una línea de ensamble',
+    caption: 'Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes',
+    extra: [
+      { kind: 'quote', image: img.glassTower, alt: 'Fachada de vidrio de un edificio corporativo', text: 'Cada pieza sostiene a las demás. Ninguna existe sola.', by: 'Modelo Avento' },
+      { kind: 'gallery', eyebrow: 'El sistema en acción', title: 'Seis dimensiones,', accent: 'tres unidades de negocio.', images: [[img.weldingSparks, 'Chispas de soldadura', 'UMO'], [img.upholsterySewing, 'Costura de tapicería', 'Thermoliner'], [img.pillows, 'Almohadas de poliuretano', 'Nubo']] },
+    ] as Block[],
+  },
+  en: {
+    description: 'Organizations that endure are not improvised; they are designed.',
+    eyebrow: 'About Grupo Avento', title: 'Organizations that endure are not improvised;', accent: 'they are designed.',
+    lead: 'We align purpose, decisions and execution to build a business ecosystem that grows, works and endures over time. We act with intention, with sound judgment and with people who understand that everything is part of a system.',
+    heroAlt: 'Inside a metalworking plant with workers on the floor',
+    culture: 'Avento Culture', traits: ['Curiosity', 'Strategic Foresight', 'Responsible Execution', 'Attention to Detail', 'Strategic Simplicity'],
+    found: ['Our', 'Foundations'],
+    f1: ['System Design', 'We draw inspiration from the hexagon: simple, precise and deeply intelligent. It is the shape in which matter achieves maximum strength with minimum waste. We distribute loads and remove needless tension to create an organization with natural stability.'],
+    f2: ['Operational Balance', 'What is well designed does not depend on force, but on the exact balance between its parts. In our model, every piece supports the others and none stands alone. We align purpose, decisions and execution so the system grows, works and endures over time.'],
+    six: ['We align 6 dimensions', 'to ensure success.'],
+    sixText: 'Our business ecosystem rests on six interconnected pillars. If even one of these dimensions fails, the system cannot scale or sustain itself. Every piece supports the others.',
+    dims: [
+      ['Purpose', 'Defines how we positively transform the people the system touches. It is our north star; without purpose, everything becomes transactional.'],
+      ['Strategy', 'Defines where we play and how we win. It means choosing the group’s direction with clarity and consistency, not trying to do everything.'],
+      ['Structure', 'Defines how power and decisions are organized. Our structure exists not to command, but to enable execution and align incentives.'],
+      ['Operations', 'Defines how we turn strategy into real results. With discipline, simplicity and systematic efficiency at every level.'],
+      ['Talent', 'Defines who we are as people within the system. Fitting in is not enough; we look for inspiring leadership that raises the bar.'],
+      ['Culture', 'Defines how the system behaves, whoever is in it. It is our curiosity, strategic foresight and responsible execution.'],
+    ],
+    first: ['Six pieces, one system', 'Scroll to see how they fit together, like the cells of a honeycomb.'],
+    last: ['No piece stands alone', 'Each dimension supports the others. Together they form a larger, stable and resilient structure.'],
+    count: (i: number) => `Dimension ${i} of 6`, countFirst: 'Avento Model', countLast: 'The complete system',
+    combLabel: 'Six hexagons assembling into a honeycomb around a center',
+    sys: ['No piece stands alone.', 'Everything is a system.'],
+    sysText: 'If one of these dimensions fails, the system cannot scale or sustain itself. You can have a good strategy, but without operations there are no results. You can have talent, but without culture it fades. You can have structure, but without purpose it turns cold.',
+    explore: 'Explore our business units',
+    tallAlt: 'Glass facade of a corporate building at sunset', shortAlt: 'Rails and wheels on an assembly line',
+    caption: 'What is well designed does not depend on force, but on the exact balance between its parts',
+    extra: [
+      { kind: 'quote', image: img.glassTower, alt: 'Glass facade of a corporate building', text: 'Every piece supports the others. None stands alone.', by: 'Avento Model' },
+      { kind: 'gallery', eyebrow: 'The system in action', title: 'Six dimensions,', accent: 'three business units.', images: [[img.weldingSparks, 'Welding sparks', 'UMO'], [img.upholsterySewing, 'Upholstery sewing', 'Thermoliner'], [img.pillows, 'Polyurethane pillows', 'Nubo']] },
+    ] as Block[],
+  },
+  pt: {
+    description: 'Organizações que perduram não são improvisadas, são projetadas.',
+    eyebrow: 'Sobre o Grupo Avento', title: 'Organizações que perduram não são improvisadas,', accent: 'são projetadas.',
+    lead: 'Alinhamos propósito, decisões e execução para construir um ecossistema empresarial que cresce, funciona e perdura no tempo. Agimos com intenção, com critério e com pessoas que entendem que tudo faz parte de um sistema.',
+    heroAlt: 'Interior de uma planta metalmecânica com operadores trabalhando',
+    culture: 'Cultura Avento', traits: ['Curiosidade', 'Antecipação Estratégica', 'Execução Responsável', 'Gestão do Detalhe', 'Simplicidade Estratégica'],
+    found: ['Nossos', 'Fundamentos'],
+    f1: ['O Design do Sistema', 'Nós nos inspiramos no hexágono: simples, preciso e profundamente inteligente. É a forma em que a matéria encontra a máxima resistência com o mínimo desperdício. Distribuímos as cargas e eliminamos as tensões inúteis para criar uma organização com estabilidade natural.'],
+    f2: ['O Equilíbrio Operacional', 'O que é bem projetado não depende da força, mas do equilíbrio exato entre suas partes. Em nosso modelo, cada peça sustenta as demais e nenhuma existe sozinha. Alinhamos propósito, decisões e execução para garantir que o sistema cresça, funcione e perdure no tempo.'],
+    six: ['Alinhamos 6 dimensões', 'para garantir o sucesso.'],
+    sixText: 'Nosso ecossistema empresarial se baseia em seis pilares interconectados. Se uma única dessas dimensões falha, o sistema não escala ou não se sustenta. Cada peça sustenta as demais.',
+    dims: [
+      ['O Propósito', 'Define como transformamos positivamente as pessoas que o sistema alcança. É o nosso norte; sem propósito, tudo se torna transacional.'],
+      ['A Estratégia', 'Define onde jogamos e como vencemos. É escolher com clareza e coerência o rumo do grupo, e não tentar fazer de tudo.'],
+      ['A Estrutura', 'Define como se organizam o poder e as decisões. Nossa estrutura não existe para mandar, mas para facilitar a execução e alinhar incentivos.'],
+      ['A Operação', 'Define como transformamos a estratégia em resultados reais. Com disciplina, simplicidade e eficiência sistematizada em todos os níveis.'],
+      ['O Talento', 'Define quem somos como pessoas dentro do sistema. Aqui não basta se encaixar; buscamos uma liderança inspiradora que eleve o padrão.'],
+      ['A Cultura', 'Define como o sistema se comporta, seja quem for. É a nossa curiosidade, antecipação estratégica e execução responsável.'],
+    ],
+    first: ['Seis peças, um só sistema', 'Role a página para ver como elas se encaixam, como as células de uma colmeia.'],
+    last: ['Nenhuma peça existe sozinha', 'Cada dimensão sustenta as demais. Juntas, formam uma estrutura maior, estável e resistente.'],
+    count: (i: number) => `Dimensão ${i} de 6`, countFirst: 'Modelo Avento', countLast: 'O sistema completo',
+    combLabel: 'Seis hexágonos que se encaixam em uma colmeia ao redor de um centro',
+    sys: ['Nenhuma peça existe sozinha.', 'Tudo é um sistema.'],
+    sysText: 'Se uma dessas dimensões falha, o sistema não escala ou não se sustenta. Você pode ter uma boa estratégia, mas sem operação não há resultados. Pode ter talento, mas sem cultura ele se dilui. Pode ter estrutura, mas sem propósito ela se torna fria.',
+    explore: 'Conheça nossas unidades de negócio',
+    tallAlt: 'Fachada de vidro de um edifício corporativo ao entardecer', shortAlt: 'Sistema de trilhos e rodas em uma linha de montagem',
+    caption: 'O que é bem projetado não depende da força, mas do equilíbrio exato entre suas partes',
+    extra: [
+      { kind: 'quote', image: img.glassTower, alt: 'Fachada de vidro de um edifício corporativo', text: 'Cada peça sustenta as demais. Nenhuma existe sozinha.', by: 'Modelo Avento' },
+      { kind: 'gallery', eyebrow: 'O sistema em ação', title: 'Seis dimensões,', accent: 'três unidades de negócio.', images: [[img.weldingSparks, 'Faíscas de solda', 'UMO'], [img.upholsterySewing, 'Costura de estofamento', 'Thermoliner'], [img.pillows, 'Travesseiros de poliuretano', 'Nubo']] },
+    ] as Block[],
+  },
+});
+const dims = C.dims;
 // Panal: 6 dimensiones alrededor de un centro, con la misma orientación del hexágono del logo.
 const R = 62, r = 58, S3 = Math.sqrt(3);
 const hexPath = (rad: number) => 'M' + Array.from({ length: 6 }, (_, k) => {
@@ -33,44 +132,36 @@ const cells = [
   const len = Math.hypot(c.x, c.y);
   return { ...c, ux: len ? +(c.x / len).toFixed(3) : 0, uy: len ? +(c.y / len).toFixed(3) : 0 };
 });
-const extra: Block[] = [
-  { kind: 'quote', image: img.glassTower, alt: 'Fachada de vidrio de un edificio corporativo', text: 'Cada pieza sostiene a las demás. Ninguna existe sola.', by: 'Modelo Avento' },
-  { kind: 'gallery', eyebrow: 'El sistema en acción', title: 'Seis dimensiones,', accent: 'tres unidades de negocio.', images: [[img.weldingSparks, 'Chispas de soldadura', 'UMO'], [img.upholsterySewing, 'Costura de tapicería', 'Thermoliner'], [img.pillows, 'Almohadas de poliuretano', 'Nubo']] },
-];
-const steps = [
-  ['Seis piezas, un solo sistema', 'Desplázate para ver cómo se ensamblan, como las celdas de una colmena.'],
-  ...dims.map(([t, d]) => [t, d]),
-  ['Ninguna pieza existe sola', 'Cada dimensión sostiene a las demás. Unidas forman una estructura más grande, estable y resistente.'],
-];
+const steps = [C.first, ...dims, C.last];
 ---
-<Layout title="Modelo Avento" header="none" description="Las organizaciones que perduran no se improvisan, se diseñan.">
-  <PageHero eyebrow="Sobre Grupo Avento" title="Las organizaciones que perduran no se improvisan," accent="se diseñan." description="Alineamos propósito, decisiones y ejecución para construir un ecosistema empresarial que crece, funciona y perdura en el tiempo. Actuamos con intención, con criterio y con personas que entienden que todo es parte de un sistema." crumbs={[{ title: 'Acerca de Nosotros', href: '/acerca-de-nosotros/' }, { title: 'Modelo Avento' }]} image={img.factoryFloor} alt="Interior de una planta metalmecánica con operarios trabajando" />
+<Layout title={self.title} header="none" description={C.description}>
+  <PageHero eyebrow={C.eyebrow} title={C.title} accent={C.accent} description={C.lead} crumbs={[{ title: about.title, href: about.href }, { title: self.title }]} image={img.factoryFloor} alt={C.heroAlt} />
   <section class="container culture-sec">
     <div class="culture">
-      <strong>Cultura Avento</strong>
-      <ul>{['Curiosidad', 'Anticipación Estratégica', 'Ejecución Responsable', 'Gestión del Detalle', 'Simplicidad Estratégica'].map((c) => <li><Hex class="hx" />{c}</li>)}</ul>
+      <strong>{C.culture}</strong>
+      <ul>{C.traits.map((c) => <li><Hex class="hx" />{c}</li>)}</ul>
     </div>
   </section>
   <section class="container section foundations">
-    <h2>Nuestros <span class="accent">Fundamentos</span></h2>
+    <h2>{C.found[0]} <span class="accent">{C.found[1]}</span></h2>
     <div class="found-grid">
       <article>
         <Hex class="hex big" />
-        <h3>El Diseño del Sistema</h3>
-        <p>Nos inspiramos en el hexágono: simple, preciso y profundamente inteligente. Es la forma donde la materia encuentra máxima resistencia con el mínimo desperdicio. Distribuimos las cargas y eliminamos las tensiones inútiles para crear una organización con estabilidad natural.</p>
+        <h3>{C.f1[0]}</h3>
+        <p>{C.f1[1]}</p>
       </article>
       <article class="offset">
         <Hex class="hex big" />
-        <h3>El Equilibrio Operativo</h3>
-        <p>Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes. En nuestro modelo, cada pieza sostiene a las demás y ninguna existe sola. Alineamos propósito, decisiones y ejecución para garantizar que el sistema crezca, funcione y perdure en el tiempo.</p>
+        <h3>{C.f2[0]}</h3>
+        <p>{C.f2[1]}</p>
       </article>
     </div>
   </section>
 
   <section class="container section">
     <div class="split">
-      <h2>Alineamos 6 dimensiones <span class="accent">para asegurar el éxito.</span></h2>
-      <p>Nuestro ecosistema empresarial se fundamenta en seis pilares interconectados. Si una sola de estas dimensiones falla, el sistema no escala o no se sostiene. Cada pieza sostiene a las demás.</p>
+      <h2>{C.six[0]} <span class="accent">{C.six[1]}</span></h2>
+      <p>{C.sixText}</p>
     </div>
     <div class="honey" data-honey data-cells={JSON.stringify(cells.map(({ x, y, ux, uy }) => [x, y, ux, uy]))}>
       <div class="stage">
@@ -82,14 +173,14 @@ const steps = [
             {steps.map(([t, d], i) => (
               <div class:list={['step', { on: i === 0 }]} data-step={i}>
                 {i > 0 && i < 7 && <span class="ghost">{String(i).padStart(2, '0')}</span>}
-                <span class="count">{i > 0 && i < 7 ? `Dimensión ${i} de 6` : i === 0 ? 'Modelo Avento' : 'El sistema completo'}</span>
+                <span class="count">{i > 0 && i < 7 ? C.count(i) : i === 0 ? C.countFirst : C.countLast}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </div>
             ))}
           </div>
         </div>
-        <div class="comb" role="img" aria-label="Seis hexágonos que se ensamblan en un panal alrededor de un centro">
+        <div class="comb" role="img" aria-label={C.combLabel}>
           <svg class="frame" viewBox="-240 -240 480 480" aria-hidden="true">
             <defs>
               <linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95" /><stop offset=".55" stop-color="#fff" stop-opacity=".25" /><stop offset="1" stop-color="#1f3349" stop-opacity=".35" /></linearGradient>
@@ -136,21 +227,21 @@ const steps = [
 
   <section class="container section">
     <div class="split">
-      <h2>Ninguna pieza existe sola. <span class="accent">Todo es un sistema.</span></h2>
+      <h2>{C.sys[0]} <span class="accent">{C.sys[1]}</span></h2>
       <div>
-        <p style="font-size:.85rem">Si una de estas dimensiones falla, el sistema no escala o no se sostiene. Puedes tener una buena estrategia, pero sin operación no hay resultados. Puedes tener talento, pero sin cultura se diluye. Puedes tener estructura, pero sin propósito se vuelve fría</p>
-        <a class="btn" href="/nuestras-uen/">Explora nuestras UEN <Arrow /></a>
+        <p style="font-size:.85rem">{C.sysText}</p>
+        <a class="btn" href={to('units')}>{C.explore} <Arrow /></a>
       </div>
     </div>
     <div class="duo">
-      <div class="tall"><Photo image={img.glassTower} alt="Fachada de vidrio de un edificio corporativo al atardecer" /></div>
+      <div class="tall"><Photo image={img.glassTower} alt={C.tallAlt} /></div>
       <figure>
-        <div class="short"><Photo image={img.assemblyRail} alt="Sistema de rieles y ruedas en una línea de ensamble" /></div>
-        <figcaption>Lo que está bien diseñado no depende de la fuerza, sino del equilibrio exacto entre sus partes</figcaption>
+        <div class="short"><Photo image={img.assemblyRail} alt={C.shortAlt} /></div>
+        <figcaption>{C.caption}</figcaption>
       </figure>
     </div>
   </section>
-  <Blocks blocks={extra} />
+  <Blocks blocks={C.extra} />
 </Layout>
 <style>
   .culture-sec { position: relative; z-index: 2; margin-top: 1rem; }

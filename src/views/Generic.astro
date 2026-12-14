@@ -1,0 +1,80 @@
+---
+// Páginas internas sin diseño propio: índice de sección (tarjetas a sus páginas) o página de una sección.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import LinkCards from '../components/LinkCards.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Blocks from '../components/Blocks.astro';
+import HexEdge from '../components/HexEdge.astro';
+import Photo from '../components/Photo.astro';
+import { uenMedia, img } from '../data/media';
+import { pagesFor } from '../data/pages';
+import { navFor } from '../data/site';
+import { useLocale, type PageId } from '../i18n';
+import { ui } from '../i18n/ui';
+const { id } = Astro.props as { id: PageId };
+const { locale } = useLocale(Astro.url);
+const L = ui[locale];
+const nav = navFor(locale);
+// La página es una sección (índice) o un elemento dentro de una sección.
+const asSection = nav.find((s) => s.id === id);
+const section = asSection ?? nav.find((s) => s.items.some((i) => i.id === id))!;
+const item = asSection ? undefined : section.items.find((i) => i.id === id)!;
+const siblings = item ? section.items.filter((i) => i.id !== item.id) : [];
+const page = pagesFor(locale)[id] ?? { hero: { image: img.factoryFloor, alt: '' }, blocks: [] };
+const uen = item?.uen;
+---
+<Layout title={item?.title ?? section.title} description={item?.description ?? section.description} header="none">
+  {item ? (
+    <PageHero
+      eyebrow={section.id === 'units' ? L.unitEyebrow : section.title}
+      title={uen ? uen.name[locale] : item.title}
+      description={uen ? uen.tag[locale] : item.description}
+      crumbs={[{ title: section.title, href: section.href }, { title: item.title }]}
+      image={page.hero.image}
+      alt={page.hero.alt}
+      video={uen ? uenMedia[uen.slug].video : undefined}
+    />
+  ) : (
+    <PageHero eyebrow={section.subtitle} title={section.title} description={section.description} crumbs={[{ title: section.title }]} image={page.hero.image} alt={page.hero.alt} />
+  )}
+
+  {uen && (
+    <section class="container section has-edge">
+      <HexEdge side="left" size={480} top="50%" />
+      <div class="uen">
+        <div class="pic"><Photo image={uenMedia[uen.slug].image} alt={uenMedia[uen.slug].alt[locale]} radius={false} /></div>
+        <div>
+          <p class="eb">{L.whyUnit} {uen.short}</p>
+          <h2>{L.whatSetsUsApart} <span class="accent">{L.whatSetsUsApartAccent}</span></h2>
+          <div class="fg"><FeatureGrid items={uen.items[locale]} /></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {!item && (
+    <section class="container section">
+      <LinkCards items={section.items} />
+    </section>
+  )}
+
+  <Blocks blocks={page.blocks} />
+
+  {siblings.length > 0 && (
+    <section class="container section">
+      <h2 class="more">{L.moreIn} <span class="accent">{section.title}</span></h2>
+      <LinkCards items={siblings} />
+    </section>
+  )}
+  <CtaBand />
+</Layout>
+<style>
+  .uen { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .pic { --bz: 6px; min-height: 420px; height: 100%; padding: var(--bz); border-radius: calc(var(--radius) + var(--bz)); background: linear-gradient(160deg, rgba(255,255,255,.66), rgba(255,255,255,.3)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 26px 50px -30px rgba(31,51,73,.45); display: flex; }
+  .pic > :global(.media) { border-radius: var(--radius); }
+  .fg { margin-top: 1.75rem; }
+  .more { margin-bottom: 1.5rem; }
+  @media (max-width: 800px) { .uen { grid-template-columns: 1fr; } .pic { min-height: 300px; } }
+</style>

@@ -2,13 +2,20 @@
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import HexEdge from './HexEdge.astro';
-import { footerLinks, email, city } from '../data/site';
+import { navFor, email, city } from '../data/site';
 import { uens } from '../data/uen';
-const link = (href: string) => footerLinks.find((l) => l.href === href)!;
+import { useLocale, type PageId } from '../i18n';
+import { ui } from '../i18n/ui';
+const { locale, to } = useLocale(Astro.url);
+const L = ui[locale];
+// Título de cada página tomado de la navegación del idioma actual.
+const nav = navFor(locale);
+const titleOf = (id: PageId) => nav.find((s) => s.id === id)?.title ?? nav.flatMap((s) => s.items).find((i) => i.id === id && !i.href.includes('#'))?.title ?? id;
+const link = (id: PageId, title = titleOf(id)) => ({ title, href: to(id) });
 const groups = [
-  { title: 'Grupo', links: ['/', '/modelo-avento/', '/cultura-y-talento/', '/talento-y-alianzas/'].map(link) },
-  { title: 'Unidades de negocio', links: [link('/nuestras-uen/'), ...uens.map((u) => ({ title: u.short, href: `/nuestras-uen/${u.slug}/` }))] },
-  { title: 'Gobierno', links: ['/gobierno-corporativo/', '/centro-de-cumplimiento/', '/centro-de-cumplimiento/documentacion-legal/'].map(link) },
+  { title: L.footerGroup, links: [link('home', L.home), link('model'), link('culture'), link('talent')] },
+  { title: L.footerUnits, links: [link('units'), ...uens.map((u) => link(u.id, u.short))] },
+  { title: L.footerGov, links: [link('governance'), link('compliance'), link('legal')] },
 ];
 const year = new Date().getFullYear();
 ---
@@ -18,16 +25,16 @@ const year = new Date().getFullYear();
     <div class="head">
       <div class="brand">
         <Logo light />
-        <p class="blurb">Diseñamos organizaciones que crecen, funcionan y perduran en el tiempo, alineando propósito, decisiones y ejecución.</p>
+        <p class="blurb">{L.footerBlurb}</p>
       </div>
       <div class="reach">
-        <span class="label">Contacto</span>
+        <span class="label">{L.footerContact}</span>
         <a class="mail" href={`mailto:${email}`}>{email}</a>
-        <p class="city">{city}</p>
-        <a class="btn light" href="/contacto/">Contáctanos <Arrow /></a>
+        <p class="city">{city[locale]}</p>
+        <a class="btn light" href={to('contact')}>{L.contactUs} <Arrow /></a>
       </div>
     </div>
-    <nav class="cols" aria-label="Pie de página">
+    <nav class="cols" aria-label={L.footerNav}>
       {groups.map((g) => (
         <div>
           <span class="label">{g.title}</span>
@@ -36,8 +43,8 @@ const year = new Date().getFullYear();
       ))}
     </nav>
     <div class="base">
-      <p>© {year} Grupo Avento. Todos los derechos reservados.</p>
-      <a class="top" href="#top">Volver arriba <span aria-hidden="true">↑</span></a>
+      <p>© {year} Grupo Avento. {L.rights}</p>
+      <a class="top" href="#top">{L.backToTop} <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>

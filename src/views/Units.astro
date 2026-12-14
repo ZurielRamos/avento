@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import PageHero from '../components/PageHero.astro';
+import HexEdge from '../components/HexEdge.astro';
+import Blocks from '../components/Blocks.astro';
+import { img, uenMedia } from '../data/media';
+import { uens } from '../data/uen';
+import { navFor } from '../data/site';
+import type { Block } from '../data/pages';
+import { useLocale, type T } from '../i18n';
+const { locale, to, t } = useLocale(Astro.url);
+const section = navFor(locale).find((s) => s.id === 'units')!;
+const visit: T = { es: 'Visita', en: 'Visit', pt: 'Visite' };
+const C = t({
+  es: {
+    description: 'UMO, SEKI y NUBO: diversidad industrial bajo un solo estándar de excelencia.',
+    eyebrow: 'Unidades Estratégicas de Negocio', title: 'Diversidad industrial.', accent: 'Un solo estándar de excelencia.',
+    lead: 'En Grupo Avento aplicamos nuestro modelo estratégico en diferentes sectores a través de tres unidades de negocio: UMO, SEKI y NUBO. Todas comparten la misma disciplina operativa, enfoque en resultados y mentalidad ganadora.',
+    heroAlt: 'Operario soldando en una planta con estructuras metálicas', unit: 'UEN',
+    blocks: [
+      { kind: 'stats', image: img.weldingSparks, alt: 'Chispas de soldadura en una planta', title: 'Tres mercados, una misma disciplina operativa', items: [['98%', 'OTIF'], ['2', 'Meses de time to market'], ['3', 'Unidades de negocio'], ['20', 'Años de experiencia']] },
+      { kind: 'gallery', eyebrow: 'Operación', title: 'Dentro de', accent: 'nuestras plantas.', text: 'Imágenes temporales de maquetación.', images: [[img.factoryFloor, 'Planta metalmecánica', 'Metalmecánica'], [img.upholsterySewing, 'Costura de tapicería', 'Tapicería'], [img.pillows, 'Almohadas de poliuretano', 'Bienestar']] },
+    ] as Block[],
+  },
+  en: {
+    description: 'UMO, SEKI and NUBO: industrial diversity under a single standard of excellence.',
+    eyebrow: 'Strategic Business Units', title: 'Industrial diversity.', accent: 'One standard of excellence.',
+    lead: 'At Grupo Avento we apply our strategic model across different sectors through three business units: UMO, SEKI and NUBO. They all share the same operational discipline, results focus and winning mindset.',
+    heroAlt: 'Worker welding in a plant with metal structures', unit: 'Unit',
+    blocks: [
+      { kind: 'stats', image: img.weldingSparks, alt: 'Welding sparks in a plant', title: 'Three markets, one operational discipline', items: [['98%', 'OTIF'], ['2', 'Months time to market'], ['3', 'Business units'], ['20', 'Years of experience']] },
+      { kind: 'gallery', eyebrow: 'Operations', title: 'Inside', accent: 'our plants.', text: 'Temporary layout images.', images: [[img.factoryFloor, 'Metalworking plant', 'Metalworking'], [img.upholsterySewing, 'Upholstery sewing', 'Upholstery'], [img.pillows, 'Polyurethane pillows', 'Wellness']] },
+    ] as Block[],
+  },
+  pt: {
+    description: 'UMO, SEKI e NUBO: diversidade industrial sob um único padrão de excelência.',
+    eyebrow: 'Unidades Estratégicas de Negócio', title: 'Diversidade industrial.', accent: 'Um só padrão de excelência.',
+    lead: 'No Grupo Avento aplicamos nosso modelo estratégico em diferentes setores por meio de três unidades de negócio: UMO, SEKI e NUBO. Todas compartilham a mesma disciplina operacional, foco em resultados e mentalidade vencedora.',
+    heroAlt: 'Operador soldando em uma planta com estruturas metálicas', unit: 'Unidade',
+    blocks: [
+      { kind: 'stats', image: img.weldingSparks, alt: 'Faíscas de solda em uma planta', title: 'Três mercados, uma mesma disciplina operacional', items: [['98%', 'OTIF'], ['2', 'Meses de time to market'], ['3', 'Unidades de negócio'], ['20', 'Anos de experiência']] },
+      { kind: 'gallery', eyebrow: 'Operação', title: 'Por dentro', accent: 'das nossas plantas.', text: 'Imagens temporárias de diagramação.', images: [[img.factoryFloor, 'Planta metalmecânica', 'Metalmecânica'], [img.upholsterySewing, 'Costura de estofamento', 'Estofamento'], [img.pillows, 'Travesseiros de poliuretano', 'Bem-estar']] },
+    ] as Block[],
+  },
+});
+const visitName: Record<string, string> = { umo: 'UMO', 'seki-thermoliner': 'Thermoliner', nubo: 'Nubo' };
+---
+<Layout title={section.short} header="none" description={C.description}>
+  <PageHero
+    eyebrow={C.eyebrow}
+    title={C.title}
+    accent={C.accent}
+    description={C.lead}
+    crumbs={[{ title: section.short }]}
+    image={img.orangeLine}
+    alt={C.heroAlt}
+  />
+  {uens.map((u, i) => (
+    <section class="container section has-edge" id={u.slug}>
+      <HexEdge side={i % 2 ? 'left' : 'right'} size={480} top="50%" />
+      <div class:list={['uen', { alt: i % 2 === 1 }]}>
+        <div class="pic">
+          <Photo image={uenMedia[u.slug].image} video={uenMedia[u.slug].video} alt={uenMedia[u.slug].alt[locale]}>
+            <a class="btn light" href={to(u.id)}>{t(visit)} {visitName[u.slug]} <Arrow /></a>
+          </Photo>
+        </div>
+        <div>
+          <p class="eb">{C.unit} {String(i + 1).padStart(2, '0')}</p>
+          <h2>{u.name[locale]}</h2>
+          <p class="tag">{u.tag[locale]}</p>
+          <FeatureGrid items={u.items[locale]} />
+        </div>
+      </div>
+    </section>
+  ))}
+  <Blocks blocks={C.blocks} />
+  <CtaBand />
+</Layout>
+<style>
+  .uen { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .uen.alt { grid-template-columns: 1.25fr 1fr; }
+  .uen.alt .pic { order: 2; }
+  .pic { --bz: 6px; min-height: 440px; height: 100%; display: flex; padding: var(--bz); border-radius: calc(var(--radius) + var(--bz)); background: linear-gradient(160deg, rgba(255,255,255,.66), rgba(255,255,255,.3)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 26px 50px -30px rgba(31,51,73,.45); }
+  .pic .btn { margin: 0; }
+  .tag { font-size: .85rem; color: var(--muted); margin: .6rem 0 1.5rem; max-width: 520px; }
+  @media (max-width: 800px) { .uen, .uen.alt { grid-template-columns: 1fr; } .uen.alt .pic { order: 0; } .pic { min-height: 320px; } }
+</style>

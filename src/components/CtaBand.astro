@@ -3,6 +3,10 @@ import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import HexField from './HexField.astro';
 import { video } from '../data/media';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+const { locale, to } = useLocale(Astro.url);
+const L = ui[locale];
 ---
 <section class="container bleed section" style="padding-bottom:0">
   <div class="cta">
@@ -12,8 +16,8 @@ import { video } from '../data/media';
       <HexField preset="cta" />
     </div>
     <div class="copy glass">
-      <h2>Hablemos de resultados reales</h2>
-      <a class="btn light" href="/contacto/formulario-de-contacto/">Contáctanos <Arrow /></a>
+      <h2>{L.ctaTitle}</h2>
+      <a class="btn light" href={to('form')}>{L.contactUs} <Arrow /></a>
     </div>
   </div>
 </section>

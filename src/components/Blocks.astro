@@ -6,6 +6,9 @@ import Arrow from './Arrow.astro';
 import Hex from './Hex.astro';
 import HexEdge from './HexEdge.astro';
 import type { Block } from '../data/pages';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+const { locale } = useLocale(Astro.url);
 const { blocks } = Astro.props as { blocks: Block[] };
 const two = (n: number) => String(n + 1).padStart(2, '0');
 ---
@@ -109,7 +112,7 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
           <li>
             <span class="di" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" /></svg></span>
             <div><strong>{t}</strong><small>{m}</small></div>
-            <span class="soon">Disponible pronto</span>
+            <span class="soon">{ui[locale].comingSoon}</span>
           </li>
         ))}
       </ul>

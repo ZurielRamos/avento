@@ -16,41 +16,156 @@ const socialIcons: Record<string, string> = {
   youtube: 'M6.5 5.5h11a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Z M10.25 9.25v5.5L15 12Z',
 };
 
-const pillars = [
-  ['01', 'Ejecución fundamentada en la experiencia real', 'Convertimos la estrategia en resultados tangibles. Priorizamos los procesos críticos, ejecutamos con consistencia y cerramos desviaciones a tiempo.'],
-  ['02', 'Un socio estratégico más allá de la manufactura', 'No solo fabricamos, nos integramos. Nos adaptamos a las estrategias de nuestros clientes B2B y OEM, proponiendo productos y soluciones exactas a sus necesidades.'],
-  ['03', 'Anticipación y resiliencia ante los desafíos', 'Pensamos a futuro y decidimos antes de que el entorno nos obligue. Reducimos lo complejo a lo esencial para enfocar nuestra energía de manera inteligente.'],
-  ['04', 'Una base construida sobre el cumplimiento y el detalle', 'La confianza se gana con hechos. En nuestro ecosistema, lo importante se revisa, se cuida y se hace bien desde un principio, ejecutando siempre con dueños claros y responsabilidad.'],
-];
-const uens = [
-  [img.welder, 'Soldador trabajando en una planta metalmecánica', 'UMO', 'Metalmecánica OEM', 'Somos el mejor proveedor de piezas metalmecánicas OEM. Nos destacamos por un diseño ágil y costo-eficiente, con capacidades clave en soldadura, doblado de tubería, troquelado y herramentales de bajo costo.', '/nuestras-uen/umo/', 'UMO'],
-  [img.upholsterySewing, 'Costura de tapicería para asientos', 'THERMOLINER SEATS', 'Asientos para Vehículos Livianos', 'Innovamos en poliuretano para motocicletas, UTVs y ATVs. Llevamos un diseño al mercado en dos meses con moldes de bajo costo y alta flexibilidad en diseños, materiales y corridas cortas.', '/nuestras-uen/seki-thermoliner/', 'Thermoliner'],
-  [img.pillows, 'Cama con almohadas tejidas en tonos neutros', 'NUBO', 'Bienestar y Descanso', 'Masificamos tendencias en bienestar y descanso a base de poliuretano. Nos adaptamos a la estrategia B2B2C de cada cliente con inventario make to stock y corridas de bajo volumen para marcas propias o de terceros.', '/nuestras-uen/nubo/', 'Nubo'],
-];
+import { navFor } from '../data/site';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+const { locale, to, t } = useLocale(Astro.url);
+const L = ui[locale];
+const home = navFor(locale).find((s) => s.id === 'home')!;
+const C = t({
+  es: {
+    h1: 'Impulsamos Soluciones que transforman industrias y mejoran vidas',
+    lead: 'Un ecosistema de empresas líderes comprometidas con la excelencia, creando valor compartido y transformando industrias a través de la sinergia y la innovación.',
+    portfolio: 'Nuestro portafolio',
+    eco: ['Un ecosistema diversificado', 'de soluciones industriales.'],
+    ecoText: 'Operamos bajo un mismo estándar de excelencia, adaptando nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.',
+    ecoBtn: 'Conoce nuestras UEN', unitsLabel: 'Unidades de negocio', learn: 'Conoce',
+    uens: [
+      ['Soldador trabajando en una planta metalmecánica', 'Metalmecánica OEM', 'Somos el mejor proveedor de piezas metalmecánicas OEM. Nos destacamos por un diseño ágil y costo-eficiente, con capacidades clave en soldadura, doblado de tubería, troquelado y herramentales de bajo costo.'],
+      ['Costura de tapicería para asientos', 'Asientos para Vehículos Livianos', 'Innovamos en poliuretano para motocicletas, UTVs y ATVs. Llevamos un diseño al mercado en dos meses con moldes de bajo costo y alta flexibilidad en diseños, materiales y corridas cortas.'],
+      ['Cama con almohadas tejidas en tonos neutros', 'Bienestar y Descanso', 'Masificamos tendencias en bienestar y descanso a base de poliuretano. Nos adaptamos a la estrategia B2B2C de cada cliente con inventario make to stock y corridas de bajo volumen para marcas propias o de terceros.'],
+    ],
+    align: ['Alineados. Flexibles.', 'Diseñados para perdurar.'],
+    alignText: 'Conocemos la industria desde adentro. Nuestro enfoque está fundamentado en la experiencia real y en una disciplina operativa inquebrantable.',
+    alignBtn: 'Conoce nuestro modelo',
+    cells: ['Experiencia', 'Socio estratégico', 'Anticipación', 'Cumplimiento'],
+    pillars: [
+      ['Ejecución fundamentada en la experiencia real', 'Convertimos la estrategia en resultados tangibles. Priorizamos los procesos críticos, ejecutamos con consistencia y cerramos desviaciones a tiempo.'],
+      ['Un socio estratégico más allá de la manufactura', 'No solo fabricamos, nos integramos. Nos adaptamos a las estrategias de nuestros clientes B2B y OEM, proponiendo productos y soluciones exactas a sus necesidades.'],
+      ['Anticipación y resiliencia ante los desafíos', 'Pensamos a futuro y decidimos antes de que el entorno nos obligue. Reducimos lo complejo a lo esencial para enfocar nuestra energía de manera inteligente.'],
+      ['Una base construida sobre el cumplimiento y el detalle', 'La confianza se gana con hechos. En nuestro ecosistema, lo importante se revisa, se cuida y se hace bien desde un principio, ejecutando siempre con dueños claros y responsabilidad.'],
+    ],
+    results: ['De la Intención a los', 'Resultados Reales'],
+    resultsLead: 'Ejecutamos con consistencia y disciplina operativa.',
+    resultsBody: 'En Grupo Avento sabemos que una buena estrategia necesita una operación impecable. Por eso, aplicamos eficiencia, automatización y simplicidad para asegurar que cada proceso escale y se sostenga en el tiempo. No dejamos el éxito al azar; gestionamos el detalle para cuidar lo importante y hacerlo bien desde el principio.',
+    resultsAlt: 'Dos ejecutivos conversando en un espacio de oficina',
+    stats: [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades de negocio']],
+    allies: ['Alianzas que', 'fortalecen el ecosistema.'],
+    alliesText: 'Trabajamos junto a clientes, proveedores y aliados que comparten nuestro estándar de calidad, cumplimiento y ejecución.',
+    partner: 'Logo partner',
+    faq: ['Preguntas', 'frecuentes'],
+    faqs: [
+      ['¿Qué es Grupo Avento?', 'Un ecosistema de empresas líderes comprometidas con la excelencia, que crea valor compartido y transforma industrias a través de la sinergia y la innovación.'],
+      ['¿En qué mercados operan?', 'Adaptamos nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.'],
+      ['¿Cuáles son sus unidades de negocio?', 'Tres unidades: UMO (metalmecánica OEM), SEKI / Thermoliner Seats (asientos en poliuretano para vehículos livianos) y NUBO (tendencias en bienestar y descanso).'],
+      ['¿Dónde están ubicados?', 'Nuestra sede está en Medellín, Colombia.'],
+      ['¿Cómo puedo contactarlos?', 'Escribiéndonos a contacto@grupoavento.com o desde el formulario de contacto del sitio.'],
+    ],
+  },
+  en: {
+    h1: 'We drive solutions that transform industries and improve lives',
+    lead: 'An ecosystem of leading companies committed to excellence, creating shared value and transforming industries through synergy and innovation.',
+    portfolio: 'Our portfolio',
+    eco: ['A diversified ecosystem', 'of industrial solutions.'],
+    ecoText: 'We operate under a single standard of excellence, adapting our capabilities to our clients’ strategies in OEM, B2B and B2B2C markets.',
+    ecoBtn: 'Explore our business units', unitsLabel: 'Business units', learn: 'Discover',
+    uens: [
+      ['Welder working in a metalworking plant', 'OEM Metalworking', 'We are the best supplier of OEM metal parts. We stand out for agile, cost-efficient design, with key capabilities in welding, tube bending, stamping and low-cost tooling.'],
+      ['Seat upholstery sewing', 'Seats for Light Vehicles', 'We innovate in polyurethane for motorcycles, UTVs and ATVs. We take a design to market in two months with low-cost molds and high flexibility in designs, materials and short runs.'],
+      ['Bed with knitted pillows in neutral tones', 'Wellness and Sleep', 'We bring polyurethane-based wellness and sleep trends to the mass market. We adapt to each client’s B2B2C strategy with make-to-stock inventory and low-volume runs for our own or third-party brands.'],
+    ],
+    align: ['Aligned. Flexible.', 'Designed to endure.'],
+    alignText: 'We know the industry from the inside. Our approach is grounded in real experience and unwavering operational discipline.',
+    alignBtn: 'Discover our model',
+    cells: ['Experience', 'Strategic partner', 'Foresight', 'Compliance'],
+    pillars: [
+      ['Execution grounded in real experience', 'We turn strategy into tangible results. We prioritize critical processes, execute consistently and close gaps on time.'],
+      ['A strategic partner beyond manufacturing', 'We don’t just manufacture; we integrate. We adapt to the strategies of our B2B and OEM clients, proposing products and solutions that match their exact needs.'],
+      ['Foresight and resilience in the face of challenges', 'We think ahead and decide before circumstances force us to. We reduce the complex to the essential to focus our energy intelligently.'],
+      ['A foundation built on compliance and detail', 'Trust is earned through actions. In our ecosystem, what matters is reviewed, cared for and done right from the start, always executed with clear owners and accountability.'],
+    ],
+    results: ['From Intention to', 'Real Results'],
+    resultsLead: 'We execute with consistency and operational discipline.',
+    resultsBody: 'At Grupo Avento we know that a good strategy needs flawless operations. That is why we apply efficiency, automation and simplicity to ensure every process scales and endures over time. We don’t leave success to chance; we manage the details to protect what matters and get it right from the start.',
+    resultsAlt: 'Two executives talking in an office',
+    stats: [['98%', 'OTIF'], ['20', 'Years of experience'], ['3', 'Business units']],
+    allies: ['Partnerships that', 'strengthen the ecosystem.'],
+    alliesText: 'We work alongside clients, suppliers and partners who share our standard of quality, compliance and execution.',
+    partner: 'Partner logo',
+    faq: ['Frequently asked', 'questions'],
+    faqs: [
+      ['What is Grupo Avento?', 'An ecosystem of leading companies committed to excellence, creating shared value and transforming industries through synergy and innovation.'],
+      ['Which markets do you serve?', 'We adapt our capabilities to our clients’ strategies in OEM, B2B and B2B2C markets.'],
+      ['What are your business units?', 'Three units: UMO (OEM metalworking), SEKI / Thermoliner Seats (polyurethane seats for light vehicles) and NUBO (wellness and sleep trends).'],
+      ['Where are you located?', 'Our headquarters are in Medellín, Colombia.'],
+      ['How can I contact you?', 'Write to us at contacto@grupoavento.com or use the contact form on this site.'],
+    ],
+  },
+  pt: {
+    h1: 'Impulsionamos soluções que transformam indústrias e melhoram vidas',
+    lead: 'Um ecossistema de empresas líderes comprometidas com a excelência, criando valor compartilhado e transformando indústrias por meio da sinergia e da inovação.',
+    portfolio: 'Nosso portfólio',
+    eco: ['Um ecossistema diversificado', 'de soluções industriais.'],
+    ecoText: 'Operamos sob um mesmo padrão de excelência, adaptando nossas capacidades às estratégias de nossos clientes nos mercados OEM, B2B e B2B2C.',
+    ecoBtn: 'Conheça nossas unidades', unitsLabel: 'Unidades de negócio', learn: 'Conheça a',
+    uens: [
+      ['Soldador trabalhando em uma planta metalmecânica', 'Metalmecânica OEM', 'Somos o melhor fornecedor de peças metalmecânicas OEM. Nos destacamos por um design ágil e custo-eficiente, com capacidades-chave em soldagem, dobra de tubos, estampagem e ferramental de baixo custo.'],
+      ['Costura de estofamento para assentos', 'Assentos para Veículos Leves', 'Inovamos em poliuretano para motocicletas, UTVs e quadriciclos. Levamos um projeto ao mercado em dois meses, com moldes de baixo custo e alta flexibilidade em designs, materiais e lotes curtos.'],
+      ['Cama com travesseiros tricotados em tons neutros', 'Bem-Estar e Descanso', 'Massificamos tendências em bem-estar e descanso à base de poliuretano. Nos adaptamos à estratégia B2B2C de cada cliente, com estoque make to stock e lotes de baixo volume para marcas próprias ou de terceiros.'],
+    ],
+    align: ['Alinhados. Flexíveis.', 'Projetados para perdurar.'],
+    alignText: 'Conhecemos a indústria por dentro. Nossa abordagem se baseia na experiência real e em uma disciplina operacional inabalável.',
+    alignBtn: 'Conheça nosso modelo',
+    cells: ['Experiência', 'Parceiro estratégico', 'Antecipação', 'Conformidade'],
+    pillars: [
+      ['Execução baseada na experiência real', 'Transformamos a estratégia em resultados tangíveis. Priorizamos os processos críticos, executamos com consistência e corrigimos desvios a tempo.'],
+      ['Um parceiro estratégico além da manufatura', 'Não apenas fabricamos, nós nos integramos. Nos adaptamos às estratégias de nossos clientes B2B e OEM, propondo produtos e soluções sob medida para suas necessidades.'],
+      ['Antecipação e resiliência diante dos desafios', 'Pensamos no futuro e decidimos antes que o ambiente nos obrigue. Reduzimos o complexo ao essencial para concentrar nossa energia de forma inteligente.'],
+      ['Uma base construída sobre conformidade e detalhe', 'A confiança se conquista com fatos. Em nosso ecossistema, o que é importante é revisado, cuidado e bem feito desde o início, sempre com responsáveis claros e responsabilidade.'],
+    ],
+    results: ['Da Intenção aos', 'Resultados Reais'],
+    resultsLead: 'Executamos com consistência e disciplina operacional.',
+    resultsBody: 'No Grupo Avento sabemos que uma boa estratégia precisa de uma operação impecável. Por isso, aplicamos eficiência, automação e simplicidade para garantir que cada processo escale e se sustente no tempo. Não deixamos o sucesso ao acaso; gerenciamos o detalhe para cuidar do que é importante e fazer bem desde o início.',
+    resultsAlt: 'Dois executivos conversando em um escritório',
+    stats: [['98%', 'OTIF'], ['20', 'Anos de experiência'], ['3', 'Unidades de negócio']],
+    allies: ['Parcerias que', 'fortalecem o ecossistema.'],
+    alliesText: 'Trabalhamos ao lado de clientes, fornecedores e parceiros que compartilham nosso padrão de qualidade, conformidade e execução.',
+    partner: 'Logo parceiro',
+    faq: ['Perguntas', 'frequentes'],
+    faqs: [
+      ['O que é o Grupo Avento?', 'Um ecossistema de empresas líderes comprometidas com a excelência, que cria valor compartilhado e transforma indústrias por meio da sinergia e da inovação.'],
+      ['Em quais mercados vocês atuam?', 'Adaptamos nossas capacidades às estratégias de nossos clientes nos mercados OEM, B2B e B2B2C.'],
+      ['Quais são suas unidades de negócio?', 'Três unidades: UMO (metalmecânica OEM), SEKI / Thermoliner Seats (assentos em poliuretano para veículos leves) e NUBO (tendências em bem-estar e descanso).'],
+      ['Onde vocês estão localizados?', 'Nossa sede fica em Medellín, Colômbia.'],
+      ['Como posso entrar em contato?', 'Escrevendo para contacto@grupoavento.com ou pelo formulário de contato do site.'],
+    ],
+  },
+});
+const pillars = C.pillars.map(([title, text], i) => [`0${i + 1}`, title, text]);
+const uenBase = [
+  [img.welder, 'UMO', 'umo', 'UMO'],
+  [img.upholsterySewing, 'THERMOLINER SEATS', 'seki', 'Thermoliner'],
+  [img.pillows, 'NUBO', 'nubo', 'Nubo'],
+] as const;
+const uens = uenBase.map(([image, brand, id, short], i) => [image, C.uens[i][0], brand, C.uens[i][1], C.uens[i][2], to(id), short]);
 // Figura de pilares: hexágono central (04, la base) y tres adosados por su lado izquierdo (01–03).
 const R = 92, W = Math.sqrt(3) * R;
 const hexD = (r: number) => `M0 ${-r} ${(Math.sqrt(3) / 2 * r).toFixed(2)} ${-r / 2} ${(Math.sqrt(3) / 2 * r).toFixed(2)} ${r / 2} 0 ${r} ${(-Math.sqrt(3) / 2 * r).toFixed(2)} ${r / 2} ${(-Math.sqrt(3) / 2 * r).toFixed(2)} ${-r / 2}Z`;
 const cells = [
-  { x: -W / 2, y: -1.5 * R, label: 'Experiencia' },
-  { x: -W, y: 0, label: 'Socio estratégico' },
-  { x: -W / 2, y: 1.5 * R, label: 'Anticipación' },
-  { x: 0, y: 0, label: 'Cumplimiento' },
+  { x: -W / 2, y: -1.5 * R, label: C.cells[0] },
+  { x: -W, y: 0, label: C.cells[1] },
+  { x: -W / 2, y: 1.5 * R, label: C.cells[2] },
+  { x: 0, y: 0, label: C.cells[3] },
 ].map((c, i) => {
   const len = Math.hypot(c.x, c.y) || 1;
   return { ...c, i, n: `0${i + 1}`, dx: (c.x / len) * 46, dy: (c.y / len) * 46 };
 });
 const figBox = `${(-1.5 * W - 24).toFixed(1)} ${(-2.5 * R - 24).toFixed(1)} ${(2 * W + 48).toFixed(1)} ${(5 * R + 48).toFixed(1)}`;
-const partners = Array.from({ length: 8 }, (_, i) => `Logo partner ${i + 1}`);
-const faqs = [
-  ['¿Qué es Grupo Avento?', 'Un ecosistema de empresas líderes comprometidas con la excelencia, que crea valor compartido y transforma industrias a través de la sinergia y la innovación.'],
-  ['¿En qué mercados operan?', 'Adaptamos nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.'],
-  ['¿Cuáles son sus unidades de negocio?', 'Tres unidades: UMO (metalmecánica OEM), SEKI / Thermoliner Seats (asientos en poliuretano para vehículos livianos) y NUBO (tendencias en bienestar y descanso).'],
-  ['¿Dónde están ubicados?', 'Nuestra sede está en Medellín, Colombia.'],
-  ['¿Cómo puedo contactarlos?', 'Escribiéndonos a contacto@grupoavento.com o desde el formulario de contacto del sitio.'],
-];
-const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades de negocio']];
+const partners = Array.from({ length: 8 }, (_, i) => `${C.partner} ${i + 1}`);
+const faqs = C.faqs;
+const stats = C.stats;
 ---
-<Layout header="none">
+<Layout header="none" description={home.description}>
   <section class="container bleed hero" id="presentacion" data-progress data-range="0,-0.6" data-hero>
     <div class="shell" data-shell>
       <div class="bg" data-bg>
@@ -61,18 +176,18 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
     </div>
     <Header variant="overlay" />
     <div class="hero-copy">
-      <h1>Impulsamos Soluciones que transforman industrias y mejoran vidas</h1>
-      <p>Un ecosistema de empresas líderes comprometidas con la excelencia, creando valor compartido y transformando industrias a través de la sinergia y la innovación.</p>
+      <h1>{C.h1}</h1>
+      <p>{C.lead}</p>
       <div class="actions">
-        <a class="btn light" href="/contacto/">Contáctanos <Arrow /></a>
-        <a class="btn glass" href="#portafolio">Nuestro portafolio</a>
+        <a class="btn light" href={to('contact')}>{L.contactUs} <Arrow /></a>
+        <a class="btn glass" href="#portafolio">{C.portfolio}</a>
       </div>
     </div>
-    <aside class="social" data-notch aria-label="Redes sociales">
-      <p><span>Síguenos</span>Conoce nuestro día a día</p>
+    <aside class="social" data-notch aria-label={L.social}>
+      <p><span>{L.socialFollow}</span>{L.socialInvite}</p>
       <ul>
         {social.map((s) => (
-          <li><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} de Grupo Avento (se abre en una pestaña nueva)`} title={s.name}>
+          <li><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} · Grupo Avento (${L.newTab})`} title={s.name}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={socialIcons[s.icon]} /></svg>
           </a></li>
         ))}
@@ -83,14 +198,14 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
     <HexEdge side="right" size={520} top="30%" />
     <div class="hs-stage">
       <div class="split hs-head">
-        <h2>Un ecosistema diversificado <span class="accent">de soluciones industriales.</span></h2>
+        <h2>{C.eco[0]} <span class="accent">{C.eco[1]}</span></h2>
         <div>
-          <p>Operamos bajo un mismo estándar de excelencia, adaptando nuestras capacidades a las estrategias de nuestros clientes en los mercados OEM, B2B y B2B2C.</p>
-          <a class="btn" href="/nuestras-uen/">Conoce nuestras UEN <Arrow /></a>
+          <p>{C.ecoText}</p>
+          <a class="btn" href={to('units')}>{C.ecoBtn} <Arrow /></a>
         </div>
       </div>
       <div class="hs-view">
-        <ol class="hs-track" aria-label="Unidades de negocio">
+        <ol class="hs-track" aria-label={C.unitsLabel}>
           {uens.map(([image, alt, brand, name, text, href, short], i) => (
             <li class="slide" style={`--i:${i}`}>
               <article class="uen-card">
@@ -98,7 +213,7 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
                 <strong class="brand">{brand}</strong>
                 <h3>{name}</h3>
                 <p>{text}</p>
-                <a class="more" href={href}>Conoce {short} <Arrow /></a>
+                <a class="more" href={href}>{C.learn} {short} <Arrow /></a>
               </article>
               <div class="uen-img"><div class="par"><Photo image={image as ImageMetadata} alt={alt as string} sizes="(min-width: 1000px) 40vw, 85vw" /></div></div>
             </li>
@@ -115,10 +230,10 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
 
   <section class="container section pillars-sec">
     <div class="split">
-      <h2>Alineados. Flexibles. <span class="accent">Diseñados para perdurar.</span></h2>
+      <h2>{C.align[0]} <span class="accent">{C.align[1]}</span></h2>
       <div>
-        <p>Conocemos la industria desde adentro. Nuestro enfoque está fundamentado en la experiencia real y en una disciplina operativa inquebrantable.</p>
-        <a class="btn" href="/modelo-avento/">Conoce nuestro modelo <Arrow /></a>
+        <p>{C.alignText}</p>
+        <a class="btn" href={to('model')}>{C.alignBtn} <Arrow /></a>
       </div>
     </div>
     <div class="pillars" data-pillars>
@@ -169,11 +284,11 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
   <div class="container"><HexDivider /></div>
   <section class="container section results" id="indicadores">
     <HexEdge side="right" size={520} top="96%" />
-    <div class="photo"><Photo image={img.businessmen} alt="Dos ejecutivos conversando en un espacio de oficina" /></div>
+    <div class="photo"><Photo image={img.businessmen} alt={C.resultsAlt} /></div>
     <div>
-      <h2>De la Intención a los <span class="accent">Resultados Reales</span></h2>
-      <p class="lead">Ejecutamos con consistencia y disciplina operativa.</p>
-      <p class="body">En Grupo Avento sabemos que una buena estrategia necesita una operación impecable. Por eso, aplicamos eficiencia, automatización y simplicidad para asegurar que cada proceso escale y se sostenga en el tiempo. No dejamos el éxito al azar; gestionamos el detalle para cuidar lo importante y hacerlo bien desde el principio.</p>
+      <h2>{C.results[0]} <span class="accent">{C.results[1]}</span></h2>
+      <p class="lead">{C.resultsLead}</p>
+      <p class="body">{C.resultsBody}</p>
       <dl class="stats">
         {stats.map(([v, l]) => <div><dt><span data-count={parseInt(v)}>{parseInt(v)}</span>{v.replace(/[0-9]/g, '')}</dt><dd>{l}</dd></div>)}
       </dl>
@@ -183,8 +298,8 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
   <div class="container"><HexDivider /></div>
   <section class="container section" id="partners">
     <div class="split">
-      <h2>Alianzas que <span class="accent">fortalecen el ecosistema.</span></h2>
-      <p>Trabajamos junto a clientes, proveedores y aliados que comparten nuestro estándar de calidad, cumplimiento y ejecución.</p>
+      <h2>{C.allies[0]} <span class="accent">{C.allies[1]}</span></h2>
+      <p>{C.alliesText}</p>
     </div>
     <div class="partners">
       <div class="viewport">
@@ -203,7 +318,7 @@ const stats = [['98%', 'OTIF'], ['20', 'Años de experiencia'], ['3', 'Unidades 
   <section class="container section has-edge" id="faqs">
     <HexEdge side="left" size={520} top="55%" />
     <div class="split">
-      <h2>Preguntas <span class="accent">frecuentes</span></h2>
+      <h2>{C.faq[0]} <span class="accent">{C.faq[1]}</span></h2>
       <div class="faqs">
         {faqs.map(([q, a], i) => (
           <details open={i === 0} name="faq" data-faq>

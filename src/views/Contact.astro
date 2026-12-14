@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Arrow from '../components/Arrow.astro';
+import NavIcon from '../components/NavIcon.astro';
+import { img } from '../data/media';
+import { email, city, navFor } from '../data/site';
+import type { Block } from '../data/pages';
+import { useLocale } from '../i18n';
+const { locale, to, t } = useLocale(Astro.url);
+const section = navFor(locale).find((s) => s.id === 'contact')!;
+const C = t({
+  es: {
+    title: 'Hablemos de', accent: 'resultados reales', lead: 'Cuéntanos qué necesitas. Te responderemos con la misma disciplina con la que ejecutamos.',
+    heroAlt: 'Dos ejecutivos conversando en una oficina',
+    form: ['Formulario de contacto', 'Escríbenos y el equipo indicado te responderá.', 'Escríbenos'],
+    mail: 'Correo', seat: 'Sede', jobs: ['Trabaja con nosotros', 'Ver vacantes'],
+    blocks: [{ kind: 'split', eyebrow: 'Ubicación', title: 'Visítanos en', accent: 'Medellín, Colombia.', text: 'Dirección y horarios temporales de maquetación. Agenda tu visita con anticipación.', points: ['Lunes a viernes, 7:00 a. m. – 5:00 p. m.', 'Atención con cita previa'], image: img.medellin, alt: 'Vista de Medellín con las montañas al fondo', reverse: true }] as Block[],
+  },
+  en: {
+    title: "Let's talk about", accent: 'real results', lead: 'Tell us what you need. We will respond with the same discipline we bring to execution.',
+    heroAlt: 'Two executives talking in an office',
+    form: ['Contact form', 'Write to us and the right team will get back to you.', 'Write to us'],
+    mail: 'Email', seat: 'Headquarters', jobs: ['Work with us', 'See openings'],
+    blocks: [{ kind: 'split', eyebrow: 'Location', title: 'Visit us in', accent: 'Medellín, Colombia.', text: 'Temporary layout address and hours. Please schedule your visit in advance.', points: ['Monday to Friday, 7:00 a.m. – 5:00 p.m.', 'By appointment only'], image: img.medellin, alt: 'View of Medellín with mountains in the background', reverse: true }] as Block[],
+  },
+  pt: {
+    title: 'Vamos falar de', accent: 'resultados reais', lead: 'Conte o que você precisa. Responderemos com a mesma disciplina com que executamos.',
+    heroAlt: 'Dois executivos conversando em um escritório',
+    form: ['Formulário de contato', 'Escreva para nós e a equipe certa responderá.', 'Escreva para nós'],
+    mail: 'E-mail', seat: 'Sede', jobs: ['Trabalhe conosco', 'Ver vagas'],
+    blocks: [{ kind: 'split', eyebrow: 'Localização', title: 'Visite-nos em', accent: 'Medellín, Colômbia.', text: 'Endereço e horários temporários de diagramação. Agende sua visita com antecedência.', points: ['Segunda a sexta, das 7h às 17h', 'Atendimento com agendamento prévio'], image: img.medellin, alt: 'Vista de Medellín com as montanhas ao fundo', reverse: true }] as Block[],
+  },
+});
+---
+<Layout title={section.title} header="none" description={section.description}>
+  <PageHero eyebrow={section.subtitle} title={C.title} accent={C.accent} description={C.lead} crumbs={[{ title: section.title }]} image={img.businessmen} alt={C.heroAlt} />
+  <section class="container section">
+    <ul class="ways">
+      <li class="w main">
+        <span class="ico"><NavIcon name="hex" /></span>
+        <h3>{C.form[0]}</h3>
+        <p>{C.form[1]}</p>
+        <a class="btn" href={to('form')}>{C.form[2]} <Arrow /></a>
+      </li>
+      <li class="w">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6 8.5-6" /></svg></span>
+        <h3>{C.mail}</h3>
+        <p><a href={`mailto:${email}`}>{email}</a></p>
+      </li>
+      <li class="w">
+        <span class="ico"><NavIcon name="map" /></span>
+        <h3>{C.seat}</h3>
+        <p>{city[locale]}</p>
+      </li>
+      <li class="w">
+        <span class="ico"><NavIcon name="work" /></span>
+        <h3>{C.jobs[0]}</h3>
+        <p><a href={to('work')}>{C.jobs[1]}</a></p>
+      </li>
+    </ul>
+  </section>
+  <Blocks blocks={C.blocks} />
+</Layout>
+<style>
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1rem; }
+  .w { display: flex; flex-direction: column; gap: .4rem; padding: 1.6rem; border-radius: var(--radius); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .w.main { background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(219,230,243,.55)); border-color: rgba(47,106,168,.25); }
+  .ico { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 1rem; color: var(--navy); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(219,230,243,.8)); }
+  .ico :global(svg) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  h3 { font-size: 1.05rem; }
+  p { font-size: .82rem; color: var(--muted); }
+  p a { color: var(--accent); font-weight: 600; }
+  p a:hover { text-decoration: underline; }
+  .w .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 1000px) { .ways { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ways { grid-template-columns: 1fr; } }
+</style>

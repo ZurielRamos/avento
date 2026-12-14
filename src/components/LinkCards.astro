@@ -2,17 +2,21 @@
 import Arrow from './Arrow.astro';
 import NavIcon from './NavIcon.astro';
 import { iconFor } from '../data/icons';
-const { items } = Astro.props as { items: { title: string; href: string; description: string }[] };
+import type { PageId } from '../i18n';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+const { items } = Astro.props as { items: { id: PageId; title: string; href: string; description: string }[] };
+const { locale } = useLocale(Astro.url);
 ---
 <ul class="cards">
   {items.map((i, n) => (
     <li>
       <a class="lc" href={i.href}>
         <span class="n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
-        <span class="ico"><NavIcon name={iconFor(i.href)} /></span>
+        <span class="ico"><NavIcon name={iconFor(i.id)} /></span>
         <h3>{i.title}</h3>
         <p>{i.description}</p>
-        <span class="go">Ver más <Arrow /></span>
+        <span class="go">{ui[locale].seeMore} <Arrow /></span>
       </a>
     </li>
   ))}

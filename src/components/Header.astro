@@ -2,21 +2,27 @@
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import NavIcon from './NavIcon.astro';
-import { nav } from '../data/site';
+import { navFor } from '../data/site';
 import { iconFor } from '../data/icons';
+import { locales, localeInfo, alternates, useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
 const { variant = 'plain' } = Astro.props; // 'plain' | 'overlay'
 const overlay = variant === 'overlay';
+const { locale } = useLocale(Astro.url);
+const L = ui[locale];
+const nav = navFor(locale);
+const alt = alternates(Astro.url.pathname);
 const p = Astro.url.pathname;
 const isActive = (s: (typeof nav)[number]) =>
-  s.href === '/' ? p === '/' : p.startsWith(s.href) || s.items.some((i) => !i.href.includes('#') && p.startsWith(i.href));
+  s.id === 'home' ? false : p.startsWith(s.href) || s.items.some((i) => !i.href.includes('#') && p.startsWith(i.href));
 const main = nav.filter((s) => !s.cta && !s.hideInNav);
 const cta = nav.find((s) => s.cta)!;
 ---
 <header class:list={['site-header', { overlay }]} data-header>
   <Logo light={overlay} />
-  <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>Menú</button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="primary-nav" data-burger>{L.menu}</button>
   <div class="mega-bg" aria-hidden="true"></div>
-  <nav id="primary-nav" aria-label="Principal">
+  <nav id="primary-nav" aria-label={L.mainNav}>
     <ul class="pill">
       {main.map((s) => (
         <li class="item">
@@ -30,13 +36,13 @@ const cta = nav.find((s) => s.cta)!;
                 <span class="eyebrow">{s.subtitle}</span>
                 <strong class="mega-title">{s.title}</strong>
                 <p>{s.description}</p>
-                <a class="btn" href={s.href}>Ver sección <Arrow /></a>
+                <a class="btn" href={s.href}>{L.seeSection} <Arrow /></a>
               </div>
               <ul class="mega-links">
                 {s.items.map((i) => (
                   <li>
                     <a href={i.href}>
-                      <span class="ico"><NavIcon name={iconFor(i.href)} /></span>
+                      <span class="ico"><NavIcon name={iconFor(i.id)} /></span>
                       <span class="txt"><strong>{i.title}</strong><small>{i.description}</small></span>
                     </a>
                   </li>
@@ -47,8 +53,22 @@ const cta = nav.find((s) => s.cta)!;
         </li>
       ))}
     </ul>
+    <div class="lang" data-lang>
+      <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-menu" aria-label={`${L.languageChoose} (${localeInfo[locale].label})`} data-lang-btn>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5s1.2-5.9 3.6-8.5Z" /></svg>
+        <span>{localeInfo[locale].short}</span>
+        <svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" aria-label={L.language}>
+        {locales.map((l) => (
+          <li><a href={alt[l]} hreflang={localeInfo[l].lang} lang={localeInfo[l].lang} aria-current={l === locale ? 'true' : undefined}>
+            <b>{localeInfo[l].short}</b><span>{localeInfo[l].label}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
     <div class="cta-item" data-cta>
-      <a class:list={['btn', 'cta', { light: overlay }]} href={cta.href}>Contáctanos <Arrow /></a>
+      <a class:list={['btn', 'cta', { light: overlay }]} href={cta.href}>{L.contactUs} <Arrow /></a>
     </div>
   </nav>
 </header>
@@ -62,6 +82,30 @@ const cta = nav.find((s) => s.cta)!;
   .site-header.no-trans { transition: none !important; }
   @media (max-width: 1100px) { .site-header.stuck::before { border-radius: 22px; } }
   @media (prefers-reduced-motion: reduce) { .site-header.stuck { transition: none; } }
+  /* Selector de idioma: botón compacto junto a "Contáctanos" con un menú de vidrio. En móvil, fila dentro del panel. */
+  .lang { position: relative; flex: none; }
+  .lang-btn { display: inline-flex; align-items: center; gap: .4rem; height: 42px; padding: 0 .85rem; border-radius: 999px; font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .06em; cursor: pointer; color: var(--navy); background: rgba(31,51,73,.06); border: 1px solid rgba(31,51,73,.18); transition: background .2s, border-color .2s; }
+  .lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(31,51,73,.11); }
+  .lang-btn svg:first-child { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .lang-btn .chev { width: 9px; opacity: .7; transition: transform .2s; }
+  .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .site-header.overlay .lang-btn { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); }
+  .site-header.overlay .lang-btn:hover, .site-header.overlay .lang-btn[aria-expanded="true"] { background: rgba(255,255,255,.26); }
+  .lang-menu { list-style: none; margin: 0; position: absolute; top: calc(100% + .6rem); right: 0; min-width: 190px; padding: .4rem; border-radius: 18px; z-index: 3; color: var(--text); background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 24px 50px -22px rgba(15,25,40,.45); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s linear .3s; }
+  .lang.open .lang-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .lang-menu a { display: flex; align-items: center; gap: .7rem; padding: .55rem .7rem; border-radius: 12px; font-size: .82rem; transition: background .15s; }
+  .lang-menu a:hover, .lang-menu a:focus-visible { background: rgba(31,51,73,.06); outline: none; }
+  .lang-menu b { width: 2rem; font-size: .68rem; font-weight: 600; letter-spacing: .1em; color: var(--muted); }
+  .lang-menu a[aria-current] { color: var(--accent); font-weight: 600; }
+  .lang-menu a[aria-current] b { color: var(--gold-text); }
+  @media (prefers-reduced-motion: reduce) { .lang-menu { transition: none; } }
+  /* Escritorio estrecho: menú más compacto para que quepan el selector y el botón en todos los idiomas. */
+  @media (min-width: 1101px) and (max-width: 1300px) {
+    .site-header { gap: .6rem; }
+    .top { padding: .5rem .7rem; font-size: .8rem; }
+    .btn.cta { padding: .6rem 1rem; font-size: .82rem; gap: .5rem; }
+    .lang-btn { padding: 0 .7rem; }
+  }
   nav { display: contents; }
   ul { list-style: none; margin: 0; padding: 0; }
   .pill { display: flex; gap: .1rem; margin-inline: auto; background: var(--g-pill); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 22px -12px rgba(150,105,20,.55); padding: .25rem; border-radius: 999px; }
@@ -70,7 +114,7 @@ const cta = nav.find((s) => s.cta)!;
   .top[aria-current] { background: #fff; color: #000; }
   .item:hover > .top:not([aria-current]), .item:has(:focus-visible) > .top:not([aria-current]) { background: rgba(255,255,255,.28); }
   .item:hover > .top .chev, .item:has(:focus-visible) > .top .chev { transform: rotate(180deg); }
-  .btn.cta { margin: 0; font-size: .88rem; padding: .65rem 1.25rem; gap: .65rem; }
+  .btn.cta { margin: 0; font-size: .88rem; padding: .65rem 1.25rem; gap: .65rem; white-space: nowrap; }
   .btn.cta :global(svg) { width: 20px; }
 
   /* Escritorio: todos los paneles comparten la misma posición (centrada bajo el header)
@@ -133,6 +177,14 @@ const cta = nav.find((s) => s.cta)!;
     .mega-links a { padding: .45rem .5rem; }
     .txt small, .ico { display: none; }
     .cta-item { margin-top: .75rem; }
+    .lang { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid rgba(31,51,73,.1); }
+    .lang-btn { display: none; }
+    .lang-menu { position: static; display: flex; gap: .35rem; min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; opacity: 1; visibility: visible; transform: none; }
+    .lang-menu li { flex: 1; }
+    .lang-menu a { justify-content: center; border: 1px solid rgba(31,51,73,.14); border-radius: 999px; padding: .55rem .5rem; }
+    .lang-menu a[aria-current] { background: rgba(47,106,168,.08); border-color: rgba(47,106,168,.3); }
+    .lang-menu b { display: none; }
+    .lang-menu a { font-size: .8rem; }
     .btn.cta, .btn.cta.light { background: rgba(31,51,73,.08); color: var(--navy); border-color: rgba(31,51,73,.2); width: 100%; justify-content: center; }
   }
 </style>
@@ -208,6 +260,22 @@ const cta = nav.find((s) => s.cta)!;
   header?.addEventListener('pointerenter', () => clearTimeout(timer));
   header?.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) scheduleHide(); });
   desktop.addEventListener('change', hide);
+  // Selector de idioma (escritorio): abre/cierra con clic, se cierra al salir, con Escape o al hacer clic fuera.
+  const lang = header?.querySelector<HTMLElement>('[data-lang]');
+  const langBtn = lang?.querySelector<HTMLButtonElement>('[data-lang-btn]');
+  const closeLang = () => { lang?.classList.remove('open'); langBtn?.setAttribute('aria-expanded', 'false'); };
+  langBtn?.addEventListener('click', () => {
+    const open = !lang!.classList.contains('open');
+    lang!.classList.toggle('open', open);
+    langBtn.setAttribute('aria-expanded', String(open));
+    if (open) hide();
+  });
+  lang?.addEventListener('pointerenter', scheduleHide);
+  lang?.addEventListener('focusout', (e) => { if (!lang.contains(e.relatedTarget as Node)) closeLang(); });
+  document.addEventListener('click', (e) => { if (lang && !lang.contains(e.target as Node)) closeLang(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lang?.classList.contains('open')) { closeLang(); langBtn?.focus(); } });
+  items.forEach((it) => it.addEventListener('pointerenter', closeLang));
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hide();
     if (e.key !== 'Escape') return;
@@ -237,7 +305,7 @@ const cta = nav.find((s) => s.cta)!;
       if (shown === on) return;
       shown = on;
       header.classList.toggle('shown', on);
-      if (!on) { hide(); header.removeAttribute('data-open'); burger?.setAttribute('aria-expanded', 'false'); }
+      if (!on) { hide(); closeLang(); header.removeAttribute('data-open'); burger?.setAttribute('aria-expanded', 'false'); }
     };
     const update = () => {
       raf = 0;

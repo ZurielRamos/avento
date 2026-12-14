@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Arrow from '../components/Arrow.astro';
+import { email, city, navFor } from '../data/site';
+import { Image } from 'astro:assets';
+import { img } from '../data/media';
+import { useLocale } from '../i18n';
+const { locale, t } = useLocale(Astro.url);
+const section = navFor(locale).find((s) => s.id === 'contact')!;
+const self = section.items.find((i) => i.id === 'form')!;
+const C = t({
+  es: {
+    title: 'Escríbenos', lead: 'Déjanos tus datos y cuéntanos en qué podemos ayudarte.', heroAlt: 'Fachada de vidrio de un edificio corporativo', sideAlt: 'Ejecutivos conversando en una oficina',
+    eb: 'Comunicación directa', h: 'Cuéntanos qué', hAccent: 'necesitas.', write: 'Escríbenos a', visit: 'o visítanos en',
+    name: 'Nombre', company: 'Empresa', mail: 'Correo electrónico', phone: 'Teléfono', subject: 'Asunto', message: 'Mensaje', send: 'Enviar mensaje',
+    subjects: ['Información comercial', 'Quiero ser proveedor', 'Trabaja con nosotros', 'Otro'],
+  },
+  en: {
+    title: 'Write to us', lead: 'Leave us your details and tell us how we can help.', heroAlt: 'Glass facade of a corporate building', sideAlt: 'Executives talking in an office',
+    eb: 'Direct communication', h: 'Tell us what', hAccent: 'you need.', write: 'Write to us at', visit: 'or visit us in',
+    name: 'Name', company: 'Company', mail: 'Email', phone: 'Phone', subject: 'Subject', message: 'Message', send: 'Send message',
+    subjects: ['Sales inquiry', 'I want to be a supplier', 'Work with us', 'Other'],
+  },
+  pt: {
+    title: 'Escreva para nós', lead: 'Deixe seus dados e conte como podemos ajudar.', heroAlt: 'Fachada de vidro de um edifício corporativo', sideAlt: 'Executivos conversando em um escritório',
+    eb: 'Comunicação direta', h: 'Conte o que você', hAccent: 'precisa.', write: 'Escreva para', visit: 'ou visite-nos em',
+    name: 'Nome', company: 'Empresa', mail: 'E-mail', phone: 'Telefone', subject: 'Assunto', message: 'Mensagem', send: 'Enviar mensagem',
+    subjects: ['Informações comerciais', 'Quero ser fornecedor', 'Trabalhe conosco', 'Outro'],
+  },
+});
+// Etiquetas para el cuerpo del correo que arma el formulario
+const labels = JSON.stringify({ nombre: C.name, empresa: C.company, correo: C.mail, telefono: C.phone });
+---
+<Layout title={self.title} header="none" description={self.description}>
+  <PageHero eyebrow={section.title} title={C.title} description={C.lead} crumbs={[{ title: section.title, href: section.href }, { title: self.title }]} image={img.glassTower} alt={C.heroAlt} />
+  <section class="container section">
+    <div class="layout">
+    <aside class="side">
+      <div class="frame"><div class="fin"><Image src={img.businessmen} alt={C.sideAlt} widths={[640, 1000]} sizes="(min-width: 900px) 35vw, 100vw" /></div></div>
+      <div class="facts">
+        <p class="eb">{C.eb}</p>
+        <h2>{C.h} <span class="accent">{C.hAccent}</span></h2>
+        <p>{C.write} <a href={`mailto:${email}`}>{email}</a> {C.visit} {city[locale]}.</p>
+      </div>
+    </aside>
+    <form class="form" data-email={email} data-labels={labels}>
+      <label>{C.name}<input name="nombre" required autocomplete="name" /></label>
+      <label>{C.company}<input name="empresa" autocomplete="organization" /></label>
+      <label>{C.mail}<input name="correo" type="email" required autocomplete="email" /></label>
+      <label>{C.phone}<input name="telefono" type="tel" autocomplete="tel" /></label>
+      <label class="full">{C.subject}
+        <select name="asunto">
+          {C.subjects.map((o) => <option>{o}</option>)}
+        </select>
+      </label>
+      <label class="full">{C.message}<textarea name="mensaje" rows="6" required></textarea></label>
+      <div class="full"><button class="btn" type="submit">{C.send} <Arrow /></button></div>
+    </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .side { display: grid; gap: 1.75rem; }
+  .frame { --bz: 6px; padding: var(--bz); border-radius: calc(var(--radius) + var(--bz)); background: linear-gradient(160deg, rgba(255,255,255,.66), rgba(255,255,255,.3)); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 26px 50px -30px rgba(31,51,73,.45); }
+  .fin { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #2b394b; }
+  .fin :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .facts h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .facts > p:last-child { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+  .facts a { color: var(--accent); font-weight: 600; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .full { grid-column: 1 / -1; }
+  label { display: grid; gap: .4rem; font-size: .75rem; font-weight: 600; }
+  input, select, textarea { font: inherit; font-weight: 400; font-size: .85rem; padding: .75rem .9rem; border: 1px solid rgba(31,51,73,.12); border-radius: 12px; background: rgba(255,255,255,.75); transition: border-color .25s, background .25s; color: var(--text); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; background: #fff; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .form { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const labels = JSON.parse(form.dataset.labels ?? '{}') as Record<string, string>;
+    const body = ['nombre', 'empresa', 'correo', 'telefono'].map((k) => `${labels[k] ?? k}: ${d.get(k) ?? ''}`).join('\n') + `\n\n${d.get('mensaje')}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(String(d.get('asunto')))}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,8 +1,11 @@
 ---
 import Hex from './Hex.astro';
+import { useLocale } from '../i18n';
+import { ui } from '../i18n/ui';
 const { light = false } = Astro.props;
+const { locale, to } = useLocale(Astro.url);
 ---
-<a href="/" class:list={['logo', { light }]} aria-label="Grupo Avento, inicio">
+<a href={to('home')} class:list={['logo', { light }]} aria-label={ui[locale].logoLabel}>
   <Hex class="logo-hex" /><span>Grupo<br />Avento</span>
 </a>
 <style>

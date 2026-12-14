@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../data/media';
+import { navFor } from '../data/site';
+import type { Block } from '../data/pages';
+import { useLocale } from '../i18n';
+const { locale, to, t } = useLocale(Astro.url);
+const talent = navFor(locale).find((s) => s.id === 'talent')!;
+const self = talent.items.find((i) => i.id === 'culture')!;
+const C = t({
+  es: {
+    title: 'Cultura y', accent: 'Talento',
+    lead: 'Curiosidad, anticipación estratégica y ejecución responsable: la forma en que trabajamos en todo el grupo.',
+    heroAlt: 'Soldador trabajando en una planta metalmecánica',
+    blocks: [
+      { kind: 'cards', eyebrow: 'Cultura Avento', title: 'Cómo se comporta el sistema,', accent: 'esté quien esté.', text: 'Cinco rasgos que compartimos en todas las unidades de negocio.', items: [['Curiosidad', 'Preguntamos antes de asumir y aprendemos de cada proceso.'], ['Anticipación estratégica', 'Decidimos antes de que el entorno nos obligue.'], ['Ejecución responsable', 'Cumplimos lo que prometemos, con dueños claros.'], ['Gestión del detalle', 'Lo importante se revisa, se cuida y se hace bien.'], ['Simplicidad estratégica', 'Reducimos lo complejo a lo esencial.']] },
+      { kind: 'split', eyebrow: 'Talento', title: 'Aquí no basta con encajar.', accent: 'Buscamos elevar el estándar.', text: 'Valoramos a las personas que lideran con el ejemplo, que proponen y que convierten la estrategia en resultados.', points: ['Liderazgo inspirador', 'Formación continua', 'Crecimiento por competencias'], image: img.upholsterySewing, alt: 'Operario trabajando en tapicería', cta: { label: 'Trabaja con nosotros', href: to('work') } },
+      { kind: 'gallery', eyebrow: 'Nuestra gente', title: 'Personas que hacen', accent: 'posible el sistema.', images: [[img.weldingSparks, 'Soldador en planta', 'Producción'], [img.factoryFloor, 'Planta de producción', 'Planta'], [img.businessmen, 'Ejecutivos conversando', 'Liderazgo']] },
+      { kind: 'quote', image: img.factoryFloor, alt: 'Planta metalmecánica', text: 'Puedes tener talento, pero sin cultura se diluye.', by: 'Modelo Avento' },
+    ] as Block[],
+  },
+  en: {
+    title: 'Culture and', accent: 'Talent',
+    lead: 'Curiosity, strategic foresight and responsible execution: the way we work across the whole group.',
+    heroAlt: 'Welder working in a metalworking plant',
+    blocks: [
+      { kind: 'cards', eyebrow: 'Avento Culture', title: 'How the system behaves,', accent: 'whoever is in it.', text: 'Five traits we share across every business unit.', items: [['Curiosity', 'We ask before we assume and learn from every process.'], ['Strategic foresight', 'We decide before circumstances force us to.'], ['Responsible execution', 'We deliver what we promise, with clear owners.'], ['Attention to detail', 'What matters is reviewed, cared for and done right.'], ['Strategic simplicity', 'We reduce the complex to the essential.']] },
+      { kind: 'split', eyebrow: 'Talent', title: 'Fitting in is not enough here.', accent: 'We aim to raise the bar.', text: 'We value people who lead by example, who put ideas forward and who turn strategy into results.', points: ['Inspiring leadership', 'Continuous learning', 'Competency-based growth'], image: img.upholsterySewing, alt: 'Upholsterer at work', cta: { label: 'Work with us', href: to('work') } },
+      { kind: 'gallery', eyebrow: 'Our people', title: 'The people who make', accent: 'the system possible.', images: [[img.weldingSparks, 'Welder in a plant', 'Production'], [img.factoryFloor, 'Production plant', 'Plant'], [img.businessmen, 'Executives talking', 'Leadership']] },
+      { kind: 'quote', image: img.factoryFloor, alt: 'Metalworking plant', text: 'You can have talent, but without culture it fades away.', by: 'Avento Model' },
+    ] as Block[],
+  },
+  pt: {
+    title: 'Cultura e', accent: 'Talento',
+    lead: 'Curiosidade, antecipação estratégica e execução responsável: a forma como trabalhamos em todo o grupo.',
+    heroAlt: 'Soldador trabalhando em uma planta metalmecânica',
+    blocks: [
+      { kind: 'cards', eyebrow: 'Cultura Avento', title: 'Como o sistema se comporta,', accent: 'seja quem for.', text: 'Cinco traços que compartilhamos em todas as unidades de negócio.', items: [['Curiosidade', 'Perguntamos antes de supor e aprendemos com cada processo.'], ['Antecipação estratégica', 'Decidimos antes que o ambiente nos obrigue.'], ['Execução responsável', 'Cumprimos o que prometemos, com responsáveis claros.'], ['Gestão do detalhe', 'O que é importante é revisado, cuidado e bem feito.'], ['Simplicidade estratégica', 'Reduzimos o complexo ao essencial.']] },
+      { kind: 'split', eyebrow: 'Talento', title: 'Aqui não basta se encaixar.', accent: 'Buscamos elevar o padrão.', text: 'Valorizamos as pessoas que lideram pelo exemplo, que propõem e que transformam a estratégia em resultados.', points: ['Liderança inspiradora', 'Capacitação contínua', 'Crescimento por competências'], image: img.upholsterySewing, alt: 'Estofador trabalhando', cta: { label: 'Trabalhe conosco', href: to('work') } },
+      { kind: 'gallery', eyebrow: 'Nossa gente', title: 'Pessoas que tornam', accent: 'o sistema possível.', images: [[img.weldingSparks, 'Soldador na planta', 'Produção'], [img.factoryFloor, 'Planta de produção', 'Planta'], [img.businessmen, 'Executivos conversando', 'Liderança']] },
+      { kind: 'quote', image: img.factoryFloor, alt: 'Planta metalmecânica', text: 'Você pode ter talento, mas sem cultura ele se dilui.', by: 'Modelo Avento' },
+    ] as Block[],
+  },
+});
+---
+<Layout title={self.title} header="none" description={self.description}>
+  <PageHero eyebrow={talent.short} title={C.title} accent={C.accent} description={C.lead} crumbs={[{ title: talent.short, href: talent.href }, { title: self.title }]} image={img.welder} alt={C.heroAlt} />
+  <Blocks blocks={C.blocks} />
+  <CtaBand />
+</Layout>
