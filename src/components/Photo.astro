@@ -1,5 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+// Foto o video de fondo. Las imágenes salen en AVIF con respaldo WebP y en varios tamaños.
+// Con video, el póster es una imagen responsiva debajo del video, que aparece con un fundido al reproducirse.
+// eager: imagen principal de la página (LCP), se pide con prioridad alta.
+import { Picture, getImage } from 'astro:assets';
 import type { Video } from '../data/media';
 interface Props {
   image?: ImageMetadata;
@@ -11,13 +14,50 @@ interface Props {
   radius?: boolean;
 }
 const { image, video, alt = '', shade = false, eager = false, sizes = '(min-width: 1000px) 50vw, 100vw', radius = true } = Astro.props;
+const src = video ? video.poster : image;
+// Imagen principal con calidad algo menor: queda bajo un velo oscuro y es lo que más pesa en la primera carga.
+const quality = eager ? 50 : 62;
+// Imagen principal (hero): dos recortes, vertical 4:5 para móvil y panorámico 2:1 para escritorio, en AVIF y WebP.
+// Así el teléfono solo descarga la parte de la foto que realmente muestra.
+type Source = { media?: string; type: string; srcset: string };
+let art: { sources: Source[]; fallback: { src: string; width: number; height: number } } | undefined;
+if (eager && src) {
+  const crops = [
+    { media: '(max-width: 760px)', ratio: 1.25, widths: [480, 640, 800, 960], q: 40 },
+    { media: undefined, ratio: 0.5, widths: [960, 1280, 1600, 2000], q: quality },
+  ];
+  const sources: Source[] = [];
+  let fallback = { src: '', width: 0, height: 0 };
+  for (const c of crops) {
+    // pósters bajos (p. ej. 960×540): se reduce la proporción vertical para no bajar de 640 px de ancho
+    if (c.media) c.ratio = Math.min(c.ratio, src.height / 640);
+    const ws = c.widths.filter((w) => w <= src.width && Math.round(w * c.ratio) <= src.height);
+    // el tamaño más grande que permite el original para este recorte
+    const maxW = Math.min(src.width, Math.floor(src.height / c.ratio));
+    if (!ws.length || (ws[ws.length - 1] < maxW && c.widths.some((w) => w > maxW))) ws.push(maxW);
+    for (const format of ['avif', 'webp'] as const) {
+      const imgs = await Promise.all(ws.map((w) => getImage({ src, width: w, height: Math.round(w * c.ratio), fit: 'cover', format, quality: c.q })));
+      sources.push({ media: c.media, type: `image/${format}`, srcset: imgs.map((im, i) => `${im.src} ${ws[i]}w`).join(', ') });
+      if (!c.media && format === 'webp') {
+        const w = ws[Math.min(1, ws.length - 1)];
+        fallback = { src: imgs[Math.min(1, ws.length - 1)].src, width: w, height: Math.round(w * c.ratio) };
+      }
+    }
+  }
+  art = { sources, fallback };
+}
 ---
 <div class:list={['media', { radius }]}>
-  {video ? (
-    <video poster={video.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-bg-video data-src={video.src}></video>
-  ) : image ? (
-    <Image src={image} alt={alt} sizes={sizes} widths={[640, 1000, 1600, 2000]} loading={eager ? 'eager' : 'lazy'} />
-  ) : null}
+  {art ? (
+    <picture>
+      {art.sources.map((so) => <source media={so.media} type={so.type} srcset={so.srcset} sizes="100vw" />)}
+      <img src={art.fallback.src} width={art.fallback.width} height={art.fallback.height} alt={video ? '' : alt} sizes="100vw" loading="eager" fetchpriority="high" decoding="sync" />
+    </picture>
+  ) : src && (
+    <Picture src={src} alt={video ? '' : alt} sizes={sizes} widths={[400, 640, 800, 960, 1280, 1600, 2000].filter((w) => w <= src.width)} formats={['avif', 'webp']} quality={quality}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
+  )}
+  {video && <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-bg-video data-src={video.src}></video>}
   {shade && <span class="shade" aria-hidden="true"></span>}
   <div class="slot"><slot /></div>
 </div>
@@ -25,6 +65,8 @@ const { image, video, alt = '', shade = false, eager = false, sizes = '(min-widt
   .media { position: relative; width: 100%; height: 100%; min-height: inherit; overflow: hidden; background: #2b394b; isolation: isolate; contain: layout paint; }
   .media.radius { border-radius: var(--radius); }
   .media :global(img), video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; transition: opacity .8s ease; }
+  video.on { opacity: 1; }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,26,.35) 0%, rgba(10,16,26,.1) 35%, rgba(10,16,26,.75) 100%); }
   .slot { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1rem; pointer-events: none; }
   .slot:empty { display: none; }
@@ -34,13 +76,22 @@ const { image, video, alt = '', shade = false, eager = false, sizes = '(min-widt
   // Los videos solo se descargan cuando se acercan a la pantalla y solo se reproducen mientras se ven.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = document.querySelectorAll<HTMLVideoElement>('[data-bg-video]');
+  const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+  let settled = false;
+  const queue: (() => void)[] = [];
+  const whenSettled = (fn: () => void) => (settled ? fn() : queue.push(fn));
+  const settle = () => setTimeout(() => idle(() => { settled = true; queue.splice(0).forEach((f) => f()); }), 2500);
+  if (document.readyState === 'complete') settle(); else addEventListener('load', settle, { once: true });
   if (!reduce && videos.length) {
     const near = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const v = e.target as HTMLVideoElement;
-        if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; }
         near.unobserve(v);
+        const load = () => { if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; } };
+        // Ningún video compite con la carga ni con la primera interacción: arrancar un video ocupa el hilo principal,
+        // así que se descargan ~2,5 s después de la carga, cuando el navegador está libre. Mientras tanto se ve el póster.
+        whenSettled(load);
       }
     }, { rootMargin: '600px 0px' });
     const visible = new IntersectionObserver((entries) => {
@@ -53,6 +104,8 @@ const { image, video, alt = '', shade = false, eager = false, sizes = '(min-widt
     videos.forEach((v) => {
       near.observe(v);
       visible.observe(v);
+      // el video aparece sobre el póster solo cuando ya tiene imagen
+      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
       // si el video se carga después de entrar en pantalla, arrancarlo
       v.addEventListener('loadeddata', () => {
         const r = v.getBoundingClientRect();

@@ -9,7 +9,7 @@ import { ui } from '../i18n/ui';
 const L = ui[useLocale(Astro.url).locale];
 ---
 <div class="nb" data-nb hidden></div>
-<aside class="notice enter" aria-label={L.noticeLabel} data-notice>
+<div class="notice enter" aria-label={L.noticeLabel} data-notice>
   <div class="m-body">
     <span class="badge"><span class="dot" aria-hidden="true"></span>{L.noticeBadge}</span>
     <h2 class="m-title" id="notice-title">{L.noticeTitle}</h2>
@@ -23,7 +23,7 @@ const L = ui[useLocale(Astro.url).locale];
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg>
     </button>
   </div>
-</aside>
+</div>
 <script is:inline define:vars={{ KEY }}>
   // Corre antes del primer pintado: decide el estado inicial sin parpadeos.
   (function () {

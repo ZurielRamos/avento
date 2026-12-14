@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Arrow from '../components/Arrow.astro';
 import { email, city, navFor } from '../data/site';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { img } from '../data/media';
 import { useLocale } from '../i18n';
 const { locale, t } = useLocale(Astro.url);
@@ -37,7 +37,7 @@ const labels = JSON.stringify({ nombre: C.name, empresa: C.company, correo: C.ma
   <section class="container section">
     <div class="layout">
     <aside class="side">
-      <div class="frame"><div class="fin"><Image src={img.businessmen} alt={C.sideAlt} widths={[640, 1000]} sizes="(min-width: 900px) 35vw, 100vw" /></div></div>
+      <div class="frame"><div class="fin"><Picture src={img.businessmen} alt={C.sideAlt} formats={['avif', 'webp']} quality={65} widths={[400, 640, 1000]} sizes="(min-width: 900px) 35vw, 100vw" /></div></div>
       <div class="facts">
         <p class="eb">{C.eb}</p>
         <h2>{C.h} <span class="accent">{C.hAccent}</span></h2>

@@ -15,12 +15,17 @@ export const img = {
   upholsterySewing, pillows, glassTower, businessmen, medellin,
 };
 
-export interface Video { src: string; poster: string }
+import heroPoster from '../assets/images/posters/hero.jpg';
+import ctaPoster from '../assets/images/posters/cta.jpg';
+import umoPoster from '../assets/images/posters/umo.jpg';
+import nuboPoster from '../assets/images/posters/nubo.jpg';
+/** Video de fondo: el póster es una imagen optimizada (AVIF/WebP, tamaños responsivos) que se muestra debajo del video. */
+export interface Video { src: string; poster: ImageMetadata }
 export const video = {
-  hero: { src: '/videos/hero.mp4', poster: '/videos/hero-poster.jpg' },
-  cta: { src: '/videos/cta.mp4', poster: '/videos/cta-poster.jpg' },
-  umo: { src: '/videos/umo.mp4', poster: '/videos/umo-poster.jpg' },
-  nubo: { src: '/videos/nubo.mp4', poster: '/videos/nubo-poster.jpg' },
+  hero: { src: '/videos/hero.mp4', poster: heroPoster },
+  cta: { src: '/videos/cta.mp4', poster: ctaPoster },
+  umo: { src: '/videos/umo.mp4', poster: umoPoster },
+  nubo: { src: '/videos/nubo.mp4', poster: nuboPoster },
 } satisfies Record<string, Video>;
 
 /** Medios por unidad de negocio: foto y, si existe, video. */
