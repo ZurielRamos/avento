@@ -337,7 +337,8 @@ const stats = C.stats;
   .partners { margin-top: 2.5rem; padding: 1rem 0; border-radius: 24px; background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); overflow: hidden; }
   .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
   .viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
-  .partners:hover .marquee, .partners:focus-within .marquee { animation-play-state: paused; }
+  @media (hover: hover) { .partners:hover .marquee { animation-play-state: paused; } }
+  .partners:has(:focus-visible) .marquee { animation-play-state: paused; }
   .set { list-style: none; margin: 0; padding: 0 .5rem; display: flex; gap: 1rem; }
   .set .ph { flex: none; width: 190px; height: 90px; border-radius: 16px; background: transparent; border: 1px dashed rgba(31,51,73,.22); }
   .set .ph::after { color: var(--muted); inset: 50% auto auto 50%; transform: translate(-50%,-50%); white-space: nowrap; }
@@ -351,7 +352,8 @@ const stats = C.stats;
   details:last-child { border-bottom: 0; }
   details { border-bottom: 1px solid rgba(31,51,73,.1); padding: 1.2rem 0; }
   summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: color .3s ease; }
-  summary:hover, details[open] summary { color: var(--accent); }
+  details[open] summary { color: var(--accent); }
+  @media (hover: hover) { summary:hover { color: var(--accent); } }
   summary:focus:not(:focus-visible) { outline: none; }
   summary::-webkit-details-marker { display: none; }
   /* Icono +/– : la barra vertical gira y se pliega al abrir. */
@@ -385,7 +387,7 @@ const stats = C.stats;
   .social p span { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
   .social ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .45rem; }
   .social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--navy); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); transition: transform .35s cubic-bezier(.2,.7,.2,1), color .25s, border-color .25s, background .25s; }
-  .social a:hover, .social a:focus-visible { transform: translateY(-3px); color: var(--accent); border-color: rgba(47,106,168,.35); background: rgba(255,255,255,.8); }
+  .social a:focus-visible, .social a:hover { transform: translateY(-3px); color: var(--accent); border-color: rgba(47,106,168,.35); background: rgba(255,255,255,.8); }
   .social svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 700px) {
     .hero { --bz: 5px; min-height: 600px; }
@@ -475,7 +477,7 @@ const stats = C.stats;
   .idx { margin-bottom: .35rem; font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
   .more { display: inline-flex; align-items: center; gap: .5rem; margin-top: .6rem; font-size: .8rem; font-weight: 600; color: var(--accent); }
   .more :global(svg) { width: 18px; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-  .more:hover :global(svg) { transform: translateX(4px); }
+  @media (hover: hover) { .more:hover :global(svg) { transform: translateX(4px); } }
   .uen-img { position: relative; border-radius: var(--radius); overflow: hidden; background: #2b394b; }
   .par { position: absolute; inset: 0; }
   .hs-bar { display: none; }
@@ -588,8 +590,10 @@ const stats = C.stats;
     rows.forEach((r) => io.observe(r));
     const pick = (i: number) => { hover = i; set(i); };
     const drop = () => { hover = -1; set(seen); };
-    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => pick(i)); r.addEventListener('pointerleave', drop); r.addEventListener('focus', () => pick(i)); r.addEventListener('blur', drop); });
-    cells.forEach((c, i) => { c.addEventListener('pointerenter', () => pick(i)); c.addEventListener('pointerleave', drop); });
+    // Solo ratón y teclado: en táctil un toque no debe dejar un pilar "seleccionado"; el activo lo marca el scroll.
+    const mouse = (e: PointerEvent) => e.pointerType === 'mouse';
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', (e) => mouse(e) && pick(i)); r.addEventListener('pointerleave', (e) => mouse(e) && drop()); r.addEventListener('focus', () => r.matches(':focus-visible') && pick(i)); r.addEventListener('blur', drop); });
+    cells.forEach((c, i) => { c.addEventListener('pointerenter', (e) => mouse(e) && pick(i)); c.addEventListener('pointerleave', (e) => mouse(e) && drop()); });
     // las animaciones continuas solo corren con la sección en pantalla
     new IntersectionObserver(([e]) => pw.classList.toggle('live', e.isIntersecting)).observe(pw);
     set(0);

@@ -146,8 +146,8 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
   .gcards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
   .gc { position: relative; padding: 1.75rem 1.6rem; border-radius: var(--radius); background: var(--glass-bg); border: 1px solid var(--glass-bd); box-shadow: var(--glass-sh); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); overflow: hidden; transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .45s ease; }
   .gc::after { content: ''; position: absolute; right: -40px; bottom: -46px; width: 140px; height: 160px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, rgba(47,106,168,.10), rgba(47,106,168,0)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .gc:hover { transform: translateY(-4px); border-color: rgba(47,106,168,.3); }
-  .gc:hover::after { transform: translate(-10px, -10px) rotate(8deg); }
+  @media (hover: hover) { .gc:hover { transform: translateY(-4px); border-color: rgba(47,106,168,.3); } }
+  @media (hover: hover) { .gc:hover::after { transform: translate(-10px, -10px) rotate(8deg); } }
   .gn { position: absolute; top: 1.5rem; right: 1.5rem; font-size: .7rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
   .gc :global(.hx) { width: 30px; height: 30px; margin-bottom: 1.5rem; }
   .gc h3 { font-size: 1.05rem; margin-bottom: .4rem; }
@@ -159,7 +159,7 @@ const two = (n: number) => String(n + 1).padStart(2, '0');
   .gi.big { grid-row: span 2; }
   .gi .fin { height: 100%; }
   .gi :global(img) { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .gi:hover :global(img) { transform: scale(1.05); }
+  @media (hover: hover) { .gi:hover :global(img) { transform: scale(1.05); } }
   .gi .fin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,14,24,.5), transparent 45%); }
   figcaption { position: absolute; left: 1rem; bottom: 1rem; z-index: 1; display: inline-flex; gap: .6rem; align-items: center; padding: .45rem .9rem; border-radius: 999px; font-size: .75rem; font-weight: 600; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); }
   figcaption span { color: #f0c566; letter-spacing: .12em; font-size: .66rem; }
